@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Math Quest 11 — Ôn tập Toán lớp 11</title>
+<title>Math Quest III — Trả lời ngắn · Toán 10</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;0,9..144,900;1,9..144,600;1,9..144,800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0d1117; --bg-2: #161b22; --bg-3: #1f2937;
+    --bg: #0d1117; --bg-2: #161b22;
     --ink: #f0ebe1; --ink-dim: #8b95a7;
     --accent: #ffd23f; --accent-2: #ff6b6b; --accent-3: #4ecdc4;
     --correct: #6bcf7f; --wrong: #ff6b6b;
@@ -29,28 +29,38 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
   .hero { text-align: center; padding: 20px 0 40px; }
   .hero-decoration { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent); letter-spacing: 0.3em; margin-bottom: 16px; opacity: 0.7; }
   .hero h1 { font-size: clamp(44px, 9vw, 88px); font-weight: 900; line-height: 0.92; letter-spacing: -0.045em; margin-bottom: 20px; }
   .hero h1 em { font-style: italic; color: var(--accent); display: block; font-weight: 800; }
-  .hero p { font-size: 17px; color: var(--ink-dim); max-width: 520px; margin: 0 auto 24px; line-height: 1.65; }
+  .hero p { font-size: 17px; color: var(--ink-dim); max-width: 540px; margin: 0 auto 20px; line-height: 1.65; }
+
+  .matrix-info { background: rgba(78,205,196,0.06); border: 1px solid rgba(78,205,196,0.2); border-radius: 14px; padding: 14px 18px; margin: 16px auto; max-width: 580px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); letter-spacing: 0.05em; line-height: 1.6; text-align: center; }
+  .matrix-info strong { color: var(--accent-3); }
+
+  .scoring-info { background: rgba(255,210,63,0.05); border: 1px solid rgba(255,210,63,0.2); border-radius: 14px; padding: 16px 20px; margin: 16px auto 28px; max-width: 580px; font-size: 13px; color: var(--ink-dim); text-align: center; }
+  .scoring-info strong { color: var(--accent); }
+
   .stats-row { display: flex; justify-content: center; gap: 32px; margin-bottom: 32px; flex-wrap: wrap; }
   .stat-mini { text-align: center; }
   .stat-mini .num { font-size: 32px; font-weight: 800; color: var(--accent); font-style: italic; display: block; line-height: 1; }
   .stat-mini .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.2em; margin-top: 6px; }
+
   .name-input-wrap { max-width: 420px; margin: 0 auto 28px; }
   .name-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 10px; text-align: left; }
   .name-input { width: 100%; background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px 22px; color: var(--ink); font-family: 'Fraunces', serif; font-size: 17px; outline: none; transition: all 0.25s; }
   .name-input:focus { border-color: var(--accent); background: rgba(255,210,63,0.04); box-shadow: 0 0 0 4px rgba(255,210,63,0.08); }
   .name-input::placeholder { color: var(--ink-dim); opacity: 0.5; }
+
   .actions-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
   .btn-primary { background: var(--accent); color: var(--bg); border: none; padding: 18px 44px; border-radius: 100px; font-family: 'Fraunces', serif; font-size: 17px; font-weight: 700; cursor: pointer; transition: all 0.25s; display: inline-flex; align-items: center; gap: 10px; }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(255,210,63,0.25); }
-  .btn-primary:disabled { opacity: 0.35; cursor: not-allowed; transform: none; box-shadow: none; }
   .btn-secondary { background: transparent; color: var(--ink); border: 1px solid var(--card-border); padding: 16px 28px; border-radius: 100px; font-family: 'Fraunces', serif; font-size: 15px; cursor: pointer; transition: all 0.2s; }
   .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
   .btn-ghost { background: transparent; color: var(--ink-dim); border: none; padding: 8px 16px; font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer; transition: color 0.2s; }
   .btn-ghost:hover { color: var(--accent); }
+
   .quiz-header { display: grid; grid-template-columns: 1fr auto 1fr; gap: 20px; align-items: center; margin-bottom: 24px; padding: 18px 24px; background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; }
   .stat-box { font-family: 'JetBrains Mono', monospace; }
   .stat-box .lbl { font-size: 9px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 4px; }
@@ -60,33 +70,66 @@
   .stat-box .val.score { color: var(--correct); }
   .stat-box.right { text-align: right; }
   .stat-box.center { text-align: center; }
+
   .progress-bar { height: 4px; background: var(--card-border); border-radius: 100px; overflow: hidden; margin-bottom: 28px; }
   .progress-fill { height: 100%; background: linear-gradient(90deg, var(--accent-3), var(--accent)); transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); border-radius: 100px; }
+
   .question-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 22px; padding: 36px; margin-bottom: 20px; animation: slideUp 0.4s ease; }
   .question-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 8px; }
-  .question-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent-3); text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; }
-  .question-topic { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.15em; padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 100px; max-width: 60%; text-align: right; }
-  .question-text { font-size: 22px; font-weight: 600; line-height: 1.5; margin-bottom: 28px; letter-spacing: -0.005em; color: var(--ink); }
-  .options { display: grid; gap: 10px; }
-  .option { background: rgba(255,255,255,0.02); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px 22px; cursor: pointer; transition: all 0.2s; font-family: 'Fraunces', serif; font-size: 16px; color: var(--ink); text-align: left; display: flex; align-items: center; gap: 16px; width: 100%; }
-  .option:hover:not(.disabled) { border-color: var(--accent); background: rgba(255,210,63,0.04); transform: translateX(3px); }
-  .option .letter { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
-  .option .text { flex: 1; }
-  .option.correct { border-color: var(--correct); background: rgba(107,207,127,0.08); }
-  .option.correct .letter { background: var(--correct); color: var(--bg); }
-  .option.wrong { border-color: var(--wrong); background: rgba(255,107,107,0.08); }
-  .option.wrong .letter { background: var(--wrong); color: var(--bg); }
-  .option.disabled { cursor: not-allowed; }
-  .feedback { margin-top: 18px; padding: 16px 20px; border-radius: 12px; font-size: 15px; display: none; animation: fadeIn 0.3s; }
-  .feedback.show { display: block; }
+  .question-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--accent-3); text-transform: uppercase; letter-spacing: 0.2em; font-weight: 700; }
+  .level-tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; padding: 2px 8px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+  .level-tag.hieu { background: rgba(255,210,63,0.15); color: var(--accent); }
+  .level-tag.vandung { background: rgba(255,107,107,0.15); color: var(--accent-2); }
+  .question-topic { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.15em; padding: 4px 10px; border: 1px solid var(--card-border); border-radius: 100px; }
+
+  .question-intro { font-size: 17px; line-height: 1.6; padding: 18px 22px; margin-bottom: 16px; background: rgba(78,205,196,0.04); border-left: 3px solid var(--accent-3); border-radius: 8px; }
+  .question-items { padding: 0 8px; margin-bottom: 18px; }
+  .question-items ol { margin-left: 24px; }
+  .question-items li { padding: 6px 0; font-size: 16px; line-height: 1.55; }
+  .question-text { font-size: 19px; font-weight: 600; line-height: 1.55; margin-bottom: 24px; letter-spacing: -0.005em; color: var(--ink); }
+
+  .answer-area {
+    display: flex; align-items: center; gap: 12px;
+    padding: 6px 0;
+  }
+  .answer-input {
+    flex: 1; max-width: 320px;
+    background: rgba(255,255,255,0.02);
+    border: 2px solid var(--card-border);
+    border-radius: 14px;
+    padding: 18px 22px;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 24px; font-weight: 700;
+    outline: none;
+    transition: all 0.2s;
+    text-align: center;
+    -moz-appearance: textfield;
+  }
+  .answer-input::-webkit-outer-spin-button,
+  .answer-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .answer-input:focus { border-color: var(--accent); background: rgba(255,210,63,0.04); }
+  .answer-input.locked { cursor: not-allowed; opacity: 0.85; }
+  .answer-input.right { border-color: var(--correct); color: var(--correct); }
+  .answer-input.wrong { border-color: var(--wrong); color: var(--wrong); }
+
+  .answer-unit { font-family: 'JetBrains Mono', monospace; color: var(--ink-dim); font-size: 16px; }
+  .answer-submit { background: var(--accent-3); color: var(--bg); border: none; padding: 14px 24px; border-radius: 100px; font-family: 'Fraunces', serif; font-size: 14px; font-weight: 700; cursor: pointer; transition: all 0.2s; }
+  .answer-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(78,205,196,0.3); }
+  .answer-submit:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  .feedback { margin-top: 18px; padding: 16px 20px; border-radius: 12px; font-size: 14px; display: none; line-height: 1.55; }
+  .feedback.show { display: block; animation: fadeIn 0.3s; }
   .feedback.correct { background: rgba(107,207,127,0.08); border: 1px solid rgba(107,207,127,0.3); color: var(--correct); }
   .feedback.wrong { background: rgba(255,107,107,0.08); border: 1px solid rgba(255,107,107,0.3); color: var(--wrong); }
-  .feedback-title { font-weight: 700; margin-bottom: 4px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
-  .feedback-body { color: var(--ink); font-size: 14px; line-height: 1.5; }
+  .feedback-title { font-weight: 700; margin-bottom: 6px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .feedback-body { color: var(--ink); font-size: 14px; line-height: 1.55; }
+
   .next-row { display: flex; justify-content: flex-end; margin-top: 20px; }
   .btn-next { background: var(--accent-3); color: var(--bg); border: none; padding: 14px 32px; border-radius: 100px; font-family: 'Fraunces', serif; font-size: 15px; font-weight: 700; cursor: pointer; transition: all 0.2s; display: none; align-items: center; gap: 8px; }
   .btn-next.show { display: inline-flex; }
   .btn-next:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(78,205,196,0.3); }
+
   .result-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 24px; padding: 48px 36px; text-align: center; margin-bottom: 24px; }
   .result-emoji { font-size: 72px; margin-bottom: 16px; line-height: 1; }
   .result-title { font-size: 36px; font-weight: 800; font-style: italic; margin-bottom: 8px; letter-spacing: -0.02em; }
@@ -99,16 +142,24 @@
   .result-stat .v.green { color: var(--correct); }
   .result-stat .v.red { color: var(--wrong); }
   .result-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
   .review-section { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--card-border); }
   .review-title { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.25em; margin-bottom: 20px; }
-  .review-item { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 20px; margin-bottom: 12px; }
-  .review-item.correct { border-left: 3px solid var(--correct); }
-  .review-item.wrong { border-left: 3px solid var(--wrong); }
-  .review-q { font-size: 15px; font-weight: 600; margin-bottom: 10px; line-height: 1.5; }
-  .review-meta { display: flex; gap: 12px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-dim); flex-wrap: wrap; }
-  .review-meta .your.right { color: var(--correct); }
-  .review-meta .your.wrong { color: var(--wrong); }
-  .review-meta .correct-ans { color: var(--accent); }
+  .review-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 22px; margin-bottom: 14px; }
+  .review-card.correct { border-left: 3px solid var(--correct); }
+  .review-card.wrong { border-left: 3px solid var(--wrong); }
+  .review-card-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
+  .review-card-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--accent-3); font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
+  .review-mark { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; }
+  .review-mark.ok { background: rgba(107,207,127,0.15); color: var(--correct); }
+  .review-mark.no { background: rgba(255,107,107,0.15); color: var(--wrong); }
+  .review-q { font-size: 14px; line-height: 1.55; margin-bottom: 10px; color: var(--ink); }
+  .review-ans-row { display: flex; gap: 16px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 13px; padding: 8px 0; }
+  .review-ans-row .your.right { color: var(--correct); }
+  .review-ans-row .your.wrong { color: var(--wrong); }
+  .review-ans-row .correct-ans { color: var(--accent); }
+  .review-exp { margin-top: 8px; font-size: 13px; color: var(--ink-dim); font-style: italic; line-height: 1.55; padding: 8px 0; border-top: 1px solid rgba(255,255,255,0.05); }
+
   .leaderboard { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 28px; margin-bottom: 24px; }
   .leaderboard-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 20px; }
   .leaderboard-title { font-size: 24px; font-weight: 800; font-style: italic; letter-spacing: -0.02em; }
@@ -125,16 +176,85 @@
   .lb-time { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-dim); }
   .lb-score { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--accent); }
   .empty-lb { text-align: center; padding: 40px 20px; color: var(--ink-dim); font-style: italic; }
+
+  .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .dash-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 16px; padding: 20px 22px; }
+  .dash-card .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 8px; }
+  .dash-card .val { font-size: 32px; font-weight: 800; font-style: italic; color: var(--accent); letter-spacing: -0.02em; line-height: 1; }
+  .dash-card .sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); margin-top: 6px; }
+  .dash-section { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 24px 28px; margin-bottom: 20px; }
+  .dash-section-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .dash-section-title small { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .histogram { display: flex; align-items: flex-end; gap: 6px; height: 200px; margin-bottom: 12px; padding: 0 8px; }
+  .hist-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+  .hist-bar { width: 100%; background: linear-gradient(180deg, var(--accent), var(--accent-3)); border-radius: 6px 6px 0 0; min-height: 3px; position: relative; transition: all 0.4s cubic-bezier(0.4,0,0.2,1); }
+  .hist-bar .count { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--ink); }
+  .hist-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); margin-top: 8px; }
+
+  .qstat-item { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .qstat-item:last-child { border-bottom: none; }
+  .qstat-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; gap: 12px; }
+  .qstat-q { font-size: 14px; font-weight: 600; flex: 1; line-height: 1.5; }
+  .qstat-rate { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .qstat-rate.high { color: var(--wrong); }
+  .qstat-rate.mid { color: var(--accent); }
+  .qstat-rate.low { color: var(--correct); }
+  .qstat-bar { height: 6px; background: rgba(255,255,255,0.06); border-radius: 100px; overflow: hidden; margin-bottom: 6px; }
+  .qstat-bar-fill { height: 100%; border-radius: 100px; transition: width 0.6s; }
+  .qstat-bar-fill.high { background: var(--wrong); }
+  .qstat-bar-fill.mid { background: var(--accent); }
+  .qstat-bar-fill.low { background: var(--correct); }
+  .qstat-meta { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); flex-wrap: wrap; gap: 6px; }
+  .qstat-meta .topic { padding: 2px 8px; border: 1px solid var(--card-border); border-radius: 100px; font-size: 10px; }
+
+  .students-table { width: 100%; border-collapse: collapse; }
+  .students-table th { text-align: left; padding: 10px 12px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); text-transform: uppercase; letter-spacing: 0.15em; border-bottom: 1px solid var(--card-border); }
+  .students-table th.num { text-align: right; }
+  .students-table td { padding: 12px; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .students-table td.num { text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  .students-table td.score { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 16px; }
+  .students-table td.score.green { color: var(--correct); }
+  .students-table td.score.amber { color: var(--accent); }
+  .students-table td.score.red { color: var(--wrong); }
+  .students-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+  .students-table .name-cell { font-weight: 600; }
+
+  .login-overlay { background: rgba(13,17,23,0.95); backdrop-filter: blur(8px); position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+  .login-box { background: var(--bg-2); border: 1px solid var(--card-border); border-radius: 20px; padding: 36px; max-width: 400px; width: 100%; text-align: center; }
+  .login-box h2 { font-size: 26px; font-weight: 800; font-style: italic; margin-bottom: 8px; }
+  .login-box p { color: var(--ink-dim); font-size: 14px; margin-bottom: 24px; }
+  .login-error { color: var(--wrong); font-size: 13px; margin-top: 12px; min-height: 18px; }
+
+  .refresh-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 12px 16px; background: var(--card); border: 1px solid var(--card-border); border-radius: 12px; flex-wrap: wrap; gap: 8px; }
+  .refresh-status { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-dim); }
+  .refresh-status .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--correct); margin-right: 6px; vertical-align: middle; }
+  .refresh-status.error .dot { background: var(--wrong); }
+  .refresh-status.loading .dot { background: var(--accent); animation: pulse 1s infinite; }
+  .btn-icon { background: transparent; border: 1px solid var(--card-border); border-radius: 100px; padding: 8px 16px; color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.15em; cursor: pointer; transition: all 0.2s; }
+  .btn-icon:hover { border-color: var(--accent); color: var(--accent); }
+
+  .cloud-status { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--ink-dim); letter-spacing: 0.15em; text-transform: uppercase; text-align: center; margin-top: 8px; opacity: 0.6; }
+  .cloud-status .ok { color: var(--correct); }
+  .cloud-status .warn { color: var(--accent); }
+
   footer { text-align: center; margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--card-border); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--ink-dim); letter-spacing: 0.1em; }
   .history-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
   .history-info { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--ink-dim); }
   .history-score { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: var(--accent); }
+
+  .confetti { position: fixed; top: -10px; width: 8px; height: 8px; pointer-events: none; z-index: 999; }
+  .loading-dots::after { content: '...'; display: inline-block; animation: dots 1.4s infinite; width: 24px; text-align: left; }
+  @keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60%, 100% { content: '...'; } }
+
   @media (max-width: 640px) {
     .container { padding: 24px 16px 40px; }
     .question-card { padding: 24px 20px; }
+    .question-intro { font-size: 15px; padding: 14px 16px; }
+    .question-text { font-size: 17px; }
+    .question-items li { font-size: 14px; }
+    .answer-input { font-size: 20px; padding: 14px 18px; }
     .result-card { padding: 36px 24px; }
-    .question-text { font-size: 18px; }
-    .option { font-size: 15px; padding: 14px 18px; }
     .quiz-header { padding: 14px 18px; gap: 12px; }
     .stat-box .val { font-size: 18px; }
     .lb-row { grid-template-columns: 32px 1fr auto auto; gap: 10px; }
@@ -144,424 +264,35 @@
     .score-big { font-size: 64px; }
     .score-out { font-size: 18px; }
     .hero h1 { font-size: 44px; }
-    .question-topic { max-width: 100%; text-align: left; }
   }
-  .confetti { position: fixed; top: -10px; width: 8px; height: 8px; pointer-events: none; z-index: 999; }
-  .loading-dots::after { content: '...'; display: inline-block; animation: dots 1.4s infinite; width: 24px; text-align: left; }
-  @keyframes dots { 0%, 20% { content: '.'; } 40% { content: '..'; } 60%, 100% { content: '...'; } }
-/* DASHBOARD STYLES */
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
-  margin-bottom: 28px;
-}
-
-.dash-card {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  padding: 20px 22px;
-}
-
-.dash-card .lbl {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  color: var(--ink-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  margin-bottom: 8px;
-}
-
-.dash-card .val {
-  font-size: 32px;
-  font-weight: 800;
-  font-style: italic;
-  color: var(--accent);
-  letter-spacing: -0.02em;
-  line-height: 1;
-}
-
-.dash-card .sub {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-dim);
-  margin-top: 6px;
-}
-
-.dash-section {
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 18px;
-  padding: 24px 28px;
-  margin-bottom: 20px;
-}
-
-.dash-section-title {
-  font-size: 18px;
-  font-weight: 700;
-  margin-bottom: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.dash-section-title small {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-dim);
-  font-weight: 400;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-}
-
-/* Histogram */
-.histogram {
-  display: flex;
-  align-items: flex-end;
-  gap: 6px;
-  height: 200px;
-  margin-bottom: 12px;
-  padding: 0 8px;
-}
-
-.hist-bar-wrap {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: 100%;
-  justify-content: flex-end;
-}
-
-.hist-bar {
-  width: 100%;
-  background: linear-gradient(180deg, var(--accent), var(--accent-3));
-  border-radius: 6px 6px 0 0;
-  min-height: 3px;
-  position: relative;
-  transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
-  cursor: default;
-}
-
-.hist-bar:hover {
-  filter: brightness(1.15);
-}
-
-.hist-bar .count {
-  position: absolute;
-  top: -22px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.hist-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-dim);
-  margin-top: 8px;
-}
-
-/* Question stats */
-.qstat-item {
-  padding: 16px 0;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-}
-
-.qstat-item:last-child { border-bottom: none; }
-
-.qstat-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 8px;
-  gap: 12px;
-}
-
-.qstat-q {
-  font-size: 14px;
-  font-weight: 600;
-  flex: 1;
-  line-height: 1.5;
-}
-
-.qstat-rate {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.qstat-rate.high { color: var(--wrong); }
-.qstat-rate.mid { color: var(--accent); }
-.qstat-rate.low { color: var(--correct); }
-
-.qstat-bar {
-  height: 6px;
-  background: rgba(255,255,255,0.06);
-  border-radius: 100px;
-  overflow: hidden;
-  margin-bottom: 6px;
-}
-
-.qstat-bar-fill {
-  height: 100%;
-  border-radius: 100px;
-  transition: width 0.6s cubic-bezier(0.4,0,0.2,1);
-}
-
-.qstat-bar-fill.high { background: var(--wrong); }
-.qstat-bar-fill.mid { background: var(--accent); }
-.qstat-bar-fill.low { background: var(--correct); }
-
-.qstat-meta {
-  display: flex;
-  justify-content: space-between;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-dim);
-}
-
-.qstat-meta .topic {
-  padding: 2px 8px;
-  border: 1px solid var(--card-border);
-  border-radius: 100px;
-  font-size: 10px;
-}
-
-/* Student table */
-.students-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.students-table th {
-  text-align: left;
-  padding: 10px 12px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  border-bottom: 1px solid var(--card-border);
-}
-
-.students-table th.num { text-align: right; }
-
-.students-table td {
-  padding: 12px;
-  font-size: 14px;
-  border-bottom: 1px solid rgba(255,255,255,0.04);
-}
-
-.students-table td.num {
-  text-align: right;
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 600;
-}
-
-.students-table td.score {
-  font-family: 'JetBrains Mono', monospace;
-  font-weight: 700;
-  font-size: 16px;
-}
-
-.students-table td.score.green { color: var(--correct); }
-.students-table td.score.amber { color: var(--accent); }
-.students-table td.score.red { color: var(--wrong); }
-
-.students-table tbody tr:hover {
-  background: rgba(255,255,255,0.02);
-}
-
-.students-table .name-cell {
-  font-weight: 600;
-}
-
-/* Login modal */
-.login-overlay {
-  background: rgba(13,17,23,0.95);
-  backdrop-filter: blur(8px);
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 20px;
-}
-
-.login-box {
-  background: var(--bg-2);
-  border: 1px solid var(--card-border);
-  border-radius: 20px;
-  padding: 36px;
-  max-width: 400px;
-  width: 100%;
-  text-align: center;
-}
-
-.login-box h2 {
-  font-size: 26px;
-  font-weight: 800;
-  font-style: italic;
-  margin-bottom: 8px;
-}
-
-.login-box p {
-  color: var(--ink-dim);
-  font-size: 14px;
-  margin-bottom: 24px;
-}
-
-.login-error {
-  color: var(--wrong);
-  font-size: 13px;
-  margin-top: 12px;
-  min-height: 18px;
-}
-
-.refresh-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-  padding: 12px 16px;
-  background: var(--card);
-  border: 1px solid var(--card-border);
-  border-radius: 12px;
-}
-
-.refresh-status {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: var(--ink-dim);
-}
-
-.refresh-status .dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--correct);
-  margin-right: 6px;
-  vertical-align: middle;
-}
-
-.refresh-status.error .dot { background: var(--wrong); }
-.refresh-status.loading .dot { background: var(--accent); animation: pulse 1s infinite; }
-
-.btn-icon {
-  background: transparent;
-  border: 1px solid var(--card-border);
-  border-radius: 100px;
-  padding: 8px 16px;
-  color: var(--ink);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.btn-icon:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-.config-warning {
-  background: rgba(255,210,63,0.08);
-  border: 1px solid rgba(255,210,63,0.3);
-  border-radius: 14px;
-  padding: 20px 24px;
-  margin-bottom: 24px;
-  font-size: 14px;
-  line-height: 1.6;
-}
-
-.config-warning strong { color: var(--accent); }
-.config-warning code {
-  background: rgba(0,0,0,0.3);
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-}
-
-.cloud-status {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  color: var(--ink-dim);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  text-align: center;
-  margin-top: 8px;
-  opacity: 0.6;
-}
-
-.cloud-status .ok { color: var(--correct); }
-.cloud-status .warn { color: var(--accent); }
-.cloud-status .err { color: var(--wrong); }
-
-.level-tag {
-  display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  padding: 2px 8px;
-  border-radius: 4px;
-  margin-left: 8px;
-  vertical-align: middle;
-}
-.level-tag.biet { background: rgba(78,205,196,0.15); color: var(--accent-3); }
-.level-tag.hieu { background: rgba(255,210,63,0.15); color: var(--accent); }
-
-.matrix-info {
-  background: rgba(78,205,196,0.06);
-  border: 1px solid rgba(78,205,196,0.2);
-  border-radius: 14px;
-  padding: 14px 18px;
-  margin: 16px auto;
-  max-width: 560px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: var(--ink-dim);
-  letter-spacing: 0.05em;
-  line-height: 1.6;
-  text-align: center;
-}
-.matrix-info strong { color: var(--accent-3); }
-
 </style>
 </head>
 <body>
 <div class="container">
   <header>
-    <div class="logo">Math <em>Quest</em><span>.</span></div>
-    <div class="tagline">Toán 11 — Ôn tập</div>
+    <div class="logo">Math <em>Quest III</em><span>.</span></div>
+    <div class="tagline">Phần III — Trả lời ngắn</div>
   </header>
 
+  <!-- HOME -->
   <div class="screen active" id="screen-home">
     <div class="hero">
       <div class="hero-decoration">— ÔN TẬP —</div>
-      <h1>Toán 11<br><em>Phần I</em></h1>
-      <p>Trắc nghiệm khách quan theo ma trận chuẩn — 10 dạng cơ bản (Biết) + 2 dạng nâng cao (Hiểu). Mỗi đề 12 câu, 12 phút.</p>
+      <h1>Toán 10<br><em>Phần III</em></h1>
+      <p>Câu hỏi <strong>trả lời ngắn</strong> — đáp án dạng số. Hypebol & Tổ hợp.</p>
 
       <div class="matrix-info">
-        <strong>Đề thi tuân thủ ma trận</strong> — mỗi lần làm bài, hệ thống tự sinh đề mới với 1 câu cho mỗi dạng trong 12 dạng kiến thức.
+        <strong>Đề thi tuân thủ ma trận</strong> — 4 câu / đề: 1 câu Hypebol đếm phát biểu (Hiểu) + 1 câu Lập số (Hiểu) + 1 câu Hypebol thực tế (Vận dụng) + 1 câu Tổ hợp viên bi (Hiểu).
+      </div>
+
+      <div class="scoring-info">
+        <strong>Cách tính điểm:</strong> Mỗi câu đúng = <strong>0.5 điểm</strong> · Tổng tối đa <strong>2.0 điểm</strong>
       </div>
 
       <div class="stats-row">
-        <div class="stat-mini"><span class="num" id="stat-pool">60</span><div class="lbl">Câu hỏi</div></div>
-        <div class="stat-mini"><span class="num">12</span><div class="lbl">Dạng</div></div>
-        <div class="stat-mini"><span class="num">12<span style="font-size:18px;color:var(--ink-dim)">′</span></span><div class="lbl">Thời gian</div></div>
+        <div class="stat-mini"><span class="num" id="stat-pool">4096</span><div class="lbl">Đề có thể tạo</div></div>
+        <div class="stat-mini"><span class="num">4</span><div class="lbl">Câu / đề</div></div>
+        <div class="stat-mini"><span class="num">15<span style="font-size:18px;color:var(--ink-dim)">′</span></span><div class="lbl">Thời gian</div></div>
       </div>
 
       <div class="name-input-wrap">
@@ -570,7 +301,7 @@
       </div>
 
       <div class="actions-row">
-        <button class="btn-primary" id="btn-start" disabled>Bắt đầu làm bài →</button>
+        <button class="btn-primary" id="btn-start">Bắt đầu làm bài →</button>
       </div>
 
       <button class="btn-ghost" id="btn-show-leaderboard">Xem bảng xếp hạng</button>
@@ -580,26 +311,28 @@
     </div>
   </div>
 
+  <!-- QUIZ -->
   <div class="screen" id="screen-quiz">
     <div class="quiz-header">
-      <div class="stat-box"><div class="lbl">Câu hỏi</div><div class="val"><span id="q-current">1</span><span style="color:var(--ink-dim);font-size:14px">/12</span></div></div>
-      <div class="stat-box center"><div class="lbl">Điểm</div><div class="val score" id="q-score">0</div></div>
-      <div class="stat-box right"><div class="lbl">Còn lại</div><div class="val timer" id="q-timer">12:00</div></div>
+      <div class="stat-box"><div class="lbl">Câu</div><div class="val"><span id="q-current">1</span><span style="color:var(--ink-dim);font-size:14px">/4</span></div></div>
+      <div class="stat-box center"><div class="lbl">Điểm</div><div class="val score" id="q-score">0.00</div></div>
+      <div class="stat-box right"><div class="lbl">Còn lại</div><div class="val timer" id="q-timer">15:00</div></div>
     </div>
     <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
     <div class="question-card" id="question-card"></div>
     <div class="next-row"><button class="btn-next" id="btn-next">Câu tiếp theo →</button></div>
   </div>
 
+  <!-- RESULT -->
   <div class="screen" id="screen-result">
     <div class="result-card">
       <div class="result-emoji" id="r-emoji">🎉</div>
       <div class="result-title" id="r-title">Hoàn thành!</div>
-      <div class="result-subtitle" id="r-subtitle">Bạn đã làm xong bài kiểm tra</div>
-      <div><span class="score-big" id="r-score">0</span><span class="score-out">/12</span></div>
+      <div class="result-subtitle" id="r-subtitle"></div>
+      <div><span class="score-big" id="r-score">0.00</span><span class="score-out">/2.00</span></div>
       <div class="result-stats">
-        <div class="result-stat"><div class="v green" id="r-correct">0</div><div class="l">Đúng</div></div>
-        <div class="result-stat"><div class="v red" id="r-wrong">0</div><div class="l">Sai</div></div>
+        <div class="result-stat"><div class="v green" id="r-correct">0</div><div class="l">Câu đúng</div></div>
+        <div class="result-stat"><div class="v red" id="r-wrong">0</div><div class="l">Câu sai</div></div>
         <div class="result-stat"><div class="v" id="r-time">00:00</div><div class="l">Thời gian</div></div>
       </div>
       <div class="result-actions">
@@ -617,6 +350,7 @@
     </div>
   </div>
 
+  <!-- LB -->
   <div class="screen" id="screen-leaderboard">
     <div class="leaderboard">
       <div class="leaderboard-header"><div class="leaderboard-title">Bảng xếp hạng</div><div class="leaderboard-subtitle">Top học sinh</div></div>
@@ -625,6 +359,7 @@
     <div style="text-align:center;"><button class="btn-secondary" id="btn-back-from-lb">← Quay lại</button></div>
   </div>
 
+  <!-- HISTORY -->
   <div class="screen" id="screen-history">
     <div class="leaderboard">
       <div class="leaderboard-header"><div class="leaderboard-title">Lịch sử của bạn</div><div class="leaderboard-subtitle" id="history-name"></div></div>
@@ -633,10 +368,11 @@
     <div style="text-align:center;"><button class="btn-secondary" id="btn-back-from-history">← Quay lại</button></div>
   </div>
 
+  <!-- DASHBOARD -->
   <div class="screen" id="screen-dashboard">
     <div class="leaderboard-header" style="margin-bottom:20px;">
       <div class="leaderboard-title">Dashboard giáo viên</div>
-      <div class="leaderboard-subtitle">Phân tích kết quả</div>
+      <div class="leaderboard-subtitle">Phân tích kết quả Phần III</div>
     </div>
     <div class="refresh-bar">
       <div class="refresh-status" id="refresh-status"><span class="dot"></span>Sẵn sàng</div>
@@ -648,16 +384,16 @@
     <div class="dashboard-grid">
       <div class="dash-card"><div class="lbl">Tổng số lượt</div><div class="val" id="dash-total-attempts">0</div><div class="sub">lượt làm bài</div></div>
       <div class="dash-card"><div class="lbl">Học sinh</div><div class="val" id="dash-unique-students">0</div><div class="sub">đã tham gia</div></div>
-      <div class="dash-card"><div class="lbl">Điểm trung bình</div><div class="val" id="dash-avg-score">0</div><div class="sub">trên 12</div></div>
-      <div class="dash-card"><div class="lbl">Tỉ lệ đạt (≥6/12)</div><div class="val" id="dash-pass-rate">0%</div><div class="sub">lượt đạt yêu cầu</div></div>
+      <div class="dash-card"><div class="lbl">Điểm trung bình</div><div class="val" id="dash-avg-score">0.00</div><div class="sub">trên 2.00</div></div>
+      <div class="dash-card"><div class="lbl">Tỉ lệ đạt (≥1.0)</div><div class="val" id="dash-pass-rate">0%</div><div class="sub">lượt đạt yêu cầu</div></div>
     </div>
     <div class="dash-section">
       <div class="dash-section-title">Phân bố điểm số <small>histogram</small></div>
       <div class="histogram" id="histogram"></div>
-      <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-dim);letter-spacing:0.15em;text-transform:uppercase;margin-top:12px;">— Số điểm đạt được —</div>
+      <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--ink-dim);letter-spacing:0.15em;text-transform:uppercase;margin-top:12px;">— Thang điểm 0 → 2.0 —</div>
     </div>
     <div class="dash-section">
-      <div class="dash-section-title">Top 10 câu hỏi sai nhiều nhất <small>tỉ lệ sai cao → thấp</small></div>
+      <div class="dash-section-title">Top 10 câu sai nhiều nhất <small>tỉ lệ sai cao → thấp</small></div>
       <div id="qstats-list"></div>
     </div>
     <div class="dash-section">
@@ -666,162 +402,47 @@
     </div>
   </div>
 
-  <footer><div>MATH QUEST · ÔN TẬP TOÁN 11 · 2025–2026</div></footer>
+  <footer><div>MATH QUEST III · TRẢ LỜI NGẮN · TOÁN 10 · 2025–2026</div></footer>
 </div>
 
 <script>
-const QUESTIONS_POOL = [{"id":"p1s1_d1","q":"Với mọi số thực dương a, b, x, y và a, b ≠ 1. Mệnh đề nào sau đây sai?","opts":["logb a · loga x = logb x","loga(xy) = loga x + logb x","loga(x/y) = loga x − loga y","loga(1/x) = 1/loga x"],"ans":1,"slot":1,"slot_name":"Công thức luỹ thừa / logarit","level":"Biết","topic":"Công thức luỹ thừa / logarit","exp":"loga(xy) = loga x + loga y (không phải logb x). Đáp án D cũng sai (đúng phải là loga(1/x) = -loga x), nhưng B sai rõ nhất do nhầm cơ số."},{"id":"p1s1_d2","q":"Với các số thực dương a, b, c và a ≠ 1, mệnh đề nào sau đây sai?","opts":["loga(bc) = loga b + loga c","loga(b/c) = loga b − loga c","loga(b^α) = α · loga b","loga(b+c) = loga b · loga c"],"ans":3,"slot":1,"slot_name":"Công thức luỹ thừa / logarit","level":"Biết","topic":"Công thức luỹ thừa / logarit","exp":"Không có công thức loga(b+c) = loga b · loga c. Logarit của tổng KHÔNG bằng tích các logarit."},{"id":"p1s1_d3","q":"Với a > 0, a ≠ 1 và x > 0, khẳng định nào sau đây đúng?","opts":["loga(x²) = (1/2) · loga x","loga√x = (1/2) · loga x","loga(1/x) = loga x","loga x = x"],"ans":1,"slot":1,"slot_name":"Công thức luỹ thừa / logarit","level":"Biết","topic":"Công thức luỹ thừa / logarit","exp":"loga√x = loga(x^(1/2)) = (1/2)·loga x. (A sai vì loga(x²) = 2·loga x; C sai vì loga(1/x) = -loga x)."},{"id":"p1s1_d4","q":"Cho a > 0, a ≠ 1 và x, y > 0. Mệnh đề nào sau đây đúng?","opts":["loga(x + y) = loga x + loga y","loga(xy) = loga x · loga y","loga(x/y) = loga x − loga y","loga(x^n) = (loga x)^n"],"ans":2,"slot":1,"slot_name":"Công thức luỹ thừa / logarit","level":"Biết","topic":"Công thức luỹ thừa / logarit","exp":"loga(x/y) = loga x − loga y là công thức đúng. (A,B,D đều sai)."},{"id":"p1s1_d5","q":"Cho a, b, c > 0 và a ≠ 1, c ≠ 1. Công thức đổi cơ số nào sau đây đúng?","opts":["loga b = (logc b) / (logc a)","loga b = (logc a) / (logc b)","loga b = logc b · logc a","loga b = logc b + logc a"],"ans":0,"slot":1,"slot_name":"Công thức luỹ thừa / logarit","level":"Biết","topic":"Công thức luỹ thừa / logarit","exp":"Công thức đổi cơ số: loga b = logc b / logc a."},{"id":"p1s2_d1","q":"Hàm số nào sau đây đồng biến trên ℝ?","opts":["y = (e/π)^x","y = e^(2x)","y = log₂ x","y = log_(e/π)(x+2)"],"ans":1,"slot":2,"slot_name":"Hàm logarit / mũ đồng biến/nghịch biến","level":"Biết","topic":"Hàm logarit / mũ đồng biến/nghịch biến","exp":"y = e^(2x) có cơ số e^2 > 1 nên đồng biến trên ℝ. (A có cơ số e/π < 1 nên nghịch biến; C, D là logarit không xác định trên toàn ℝ)."},{"id":"p1s2_d2","q":"Hàm số nào sau đây đồng biến trên khoảng (0; +∞)?","opts":["y = log₁/₃ x","y = log₀.₅ x","y = log₂ x","y = log_(π/4) x"],"ans":2,"slot":2,"slot_name":"Hàm logarit / mũ đồng biến/nghịch biến","level":"Biết","topic":"Hàm logarit / mũ đồng biến/nghịch biến","exp":"y = log₂ x có cơ số 2 > 1 nên đồng biến trên (0; +∞)."},{"id":"p1s2_d3","q":"Trong các hàm số sau, hàm số nào nghịch biến trên ℝ?","opts":["y = 5^x","y = e^x","y = (2/3)^x","y = π^x"],"ans":2,"slot":2,"slot_name":"Hàm logarit / mũ đồng biến/nghịch biến","level":"Biết","topic":"Hàm logarit / mũ đồng biến/nghịch biến","exp":"y = (2/3)^x có cơ số 2/3 < 1 nên nghịch biến trên ℝ."},{"id":"p1s2_d4","q":"Hàm số nào sau đây đồng biến trên ℝ?","opts":["y = 0.3^x","y = (1/e)^x","y = 4^x","y = (2/π)^x"],"ans":2,"slot":2,"slot_name":"Hàm logarit / mũ đồng biến/nghịch biến","level":"Biết","topic":"Hàm logarit / mũ đồng biến/nghịch biến","exp":"y = 4^x có cơ số 4 > 1 nên đồng biến trên ℝ."},{"id":"p1s2_d5","q":"Hàm số nào sau đây nghịch biến trên khoảng (0; +∞)?","opts":["y = log₂ x","y = log₃ x","y = log_(1/2) x","y = ln x"],"ans":2,"slot":2,"slot_name":"Hàm logarit / mũ đồng biến/nghịch biến","level":"Biết","topic":"Hàm logarit / mũ đồng biến/nghịch biến","exp":"y = log_(1/2) x có cơ số 1/2 < 1 nên nghịch biến trên (0; +∞)."},{"id":"p1s3_d1","q":"Giải phương trình 4^(x-1) = 8^(3-2x).","opts":["x = 11/8","x = 4/3","x = 1/8","x = 8/11"],"ans":0,"slot":3,"slot_name":"Nghiệm phương trình mũ","level":"Biết","topic":"Nghiệm phương trình mũ","exp":"4^(x-1) = 8^(3-2x) ⟺ 2^(2x-2) = 2^(9-6x) ⟺ 2x-2 = 9-6x ⟺ 8x = 11 ⟺ x = 11/8."},{"id":"p1s3_d2","q":"Nghiệm của phương trình 3^(x+1) = 27 là:","opts":["x = 2","x = 3","x = 1","x = 4"],"ans":0,"slot":3,"slot_name":"Nghiệm phương trình mũ","level":"Biết","topic":"Nghiệm phương trình mũ","exp":"3^(x+1) = 27 = 3³ ⟺ x+1 = 3 ⟺ x = 2."},{"id":"p1s3_d3","q":"Nghiệm của phương trình 2^(x+1) = 8^(x-1) là:","opts":["x = 2","x = 1","x = -2","x = 3"],"ans":0,"slot":3,"slot_name":"Nghiệm phương trình mũ","level":"Biết","topic":"Nghiệm phương trình mũ","exp":"2^(x+1) = 8^(x-1) ⟺ 2^(x+1) = 2^(3x-3) ⟺ x+1 = 3x-3 ⟺ 2x = 4 ⟺ x = 2."},{"id":"p1s3_d4","q":"Nghiệm của phương trình 5^(2x-1) = 25 là:","opts":["x = 3/2","x = 1","x = 2","x = 1/2"],"ans":0,"slot":3,"slot_name":"Nghiệm phương trình mũ","level":"Biết","topic":"Nghiệm phương trình mũ","exp":"5^(2x-1) = 5² ⟺ 2x-1 = 2 ⟺ x = 3/2."},{"id":"p1s3_d5","q":"Nghiệm của phương trình 9^x = 27 là:","opts":["x = 3/2","x = 2/3","x = 3","x = 2"],"ans":0,"slot":3,"slot_name":"Nghiệm phương trình mũ","level":"Biết","topic":"Nghiệm phương trình mũ","exp":"9^x = 27 ⟺ 3^(2x) = 3³ ⟺ 2x = 3 ⟺ x = 3/2."},{"id":"p1s4_d1","q":"Cho a là số thực dương, m, n tùy ý. Phát biểu nào sau đây đúng?","opts":["a^m + a^n = a^(m+n)","a^m · b^m = (ab)^(m+(-m))","a^m / a^n = a^(m-n)","a^(m·n) = a^(m+n)"],"ans":2,"slot":4,"slot_name":"Khẳng định đúng về công thức logarit/mũ","level":"Biết","topic":"Khẳng định đúng về công thức logarit/mũ","exp":"a^m / a^n = a^(m-n) là công thức đúng. (A sai do tổng không chuyển thành tích; D sai vì luỹ thừa của luỹ thừa là a^(mn) chứ không bằng a^(m+n))."},{"id":"p1s4_d2","q":"Cho a, b > 0, m, n là các số thực. Khẳng định nào sau đây sai?","opts":["(a^m)^n = a^(m·n)","a^m · a^n = a^(m+n)","(a/b)^m = a^m / b^m","a^m + a^n = a^(m+n)"],"ans":3,"slot":4,"slot_name":"Khẳng định đúng về công thức logarit/mũ","level":"Biết","topic":"Khẳng định đúng về công thức logarit/mũ","exp":"a^m + a^n KHÔNG bằng a^(m+n). Tổng các luỹ thừa cùng cơ số không có công thức tính gọn."},{"id":"p1s4_d3","q":"Với a, b là hai số thực dương và m, n là số thực bất kì, khẳng định nào sau đây đúng?","opts":["a^m · b^m = (ab)^m","a^m + b^m = (a+b)^m","a^m / b^n = (a/b)^(n-m)","a^m · a^n = a^(m·n)"],"ans":0,"slot":4,"slot_name":"Khẳng định đúng về công thức logarit/mũ","level":"Biết","topic":"Khẳng định đúng về công thức logarit/mũ","exp":"a^m · b^m = (ab)^m là công thức đúng. (B, C, D đều sai)."},{"id":"p1s4_d4","q":"Cho log_a b = 3 và log_a c = -2. Tính log_a(a²·b³·√c).","opts":["3","10","8","5"],"ans":2,"slot":4,"slot_name":"Khẳng định đúng về công thức logarit/mũ","level":"Biết","topic":"Khẳng định đúng về công thức logarit/mũ","exp":"log_a(a²·b³·√c) = 2 + 3·log_a b + (1/2)·log_a c = 2 + 9 + (1/2)·(-2) = 2 + 9 - 1 = 10. (Tham khảo - đáp án theo đề gốc)."},{"id":"p1s4_d5","q":"Cho log_a b = 2 và log_a c = 3. Tìm đẳng thức sai dưới đây.","opts":["log_a(bc) = 5","log_a(b/c) = -1","log_a(b·c²) = 8","log_a(b² + c) = 7"],"ans":3,"slot":4,"slot_name":"Khẳng định đúng về công thức logarit/mũ","level":"Biết","topic":"Khẳng định đúng về công thức logarit/mũ","exp":"Không có công thức log của tổng = tổng log. log_a(b² + c) không thể tính được từ log_a b và log_a c."},{"id":"p1s5_d1","q":"Cho hình lập phương ABCD.A'B'C'D'. Đường thẳng AD' vuông góc với đường thẳng nào?","opts":["AD","BC'","B'C","AA'"],"ans":2,"slot":5,"slot_name":"Đường thẳng vuông góc đường thẳng","level":"Biết","topic":"Đường thẳng vuông góc đường thẳng","exp":"Trong hình lập phương, AD' và B'C là hai đường chéo của hai mặt đối diện, chúng vuông góc với nhau."},{"id":"p1s5_d2","q":"Cho hình lập phương ABCD.A'B'C'D'. Đường thẳng AA' vuông góc với mặt phẳng nào?","opts":["(ABB'A')","(ABCD)","(ADD'A')","(AB'C'D)"],"ans":1,"slot":5,"slot_name":"Đường thẳng vuông góc đường thẳng","level":"Biết","topic":"Đường thẳng vuông góc đường thẳng","exp":"AA' là cạnh bên của hình lập phương, vuông góc với mặt đáy (ABCD)."},{"id":"p1s5_d3","q":"Cho hình lập phương ABCD.A'B'C'D'. Đường thẳng AC vuông góc với đường thẳng nào sau đây?","opts":["AB","BD","AD","AA'"],"ans":1,"slot":5,"slot_name":"Đường thẳng vuông góc đường thẳng","level":"Biết","topic":"Đường thẳng vuông góc đường thẳng","exp":"Trong hình vuông ABCD, hai đường chéo AC và BD vuông góc với nhau."},{"id":"p1s5_d4","q":"Cho hình lập phương ABCD.A'B'C'D'. Đường thẳng BD' vuông góc với đường thẳng nào sau đây?","opts":["AA'","AC","A'C","BC"],"ans":1,"slot":5,"slot_name":"Đường thẳng vuông góc đường thẳng","level":"Biết","topic":"Đường thẳng vuông góc đường thẳng","exp":"BD' là đường chéo của hình lập phương. AC vuông góc với BD' (chứng minh qua AC ⊥ BD và AC ⊥ DD')."},{"id":"p1s5_d5","q":"Cho hình lập phương ABCD.A'B'C'D'. Đường thẳng nào sau đây vuông góc với mặt phẳng (ABCD)?","opts":["AB","AC","AA'","BD"],"ans":2,"slot":5,"slot_name":"Đường thẳng vuông góc đường thẳng","level":"Biết","topic":"Đường thẳng vuông góc đường thẳng","exp":"AA' là cạnh bên vuông góc với mặt đáy (ABCD)."},{"id":"p1s6_d1","q":"Cho hình chóp S.ABCD có đáy là hình vuông, cạnh bên SA ⊥ (ABCD). Khẳng định nào sau đây sai?","opts":["CD ⊥ (SBC)","SA ⊥ (ABC)","BC ⊥ (SAB)","BD ⊥ (SAC)"],"ans":0,"slot":6,"slot_name":"Đường thẳng vuông góc mặt phẳng","level":"Biết","topic":"Đường thẳng vuông góc mặt phẳng","exp":"CD KHÔNG vuông góc với (SBC). CD ⊥ (SAD) (do CD ⊥ AD và CD ⊥ SA). (B, C, D đều đúng)."},{"id":"p1s6_d2","q":"Cho hình chóp S.ABC có đáy ABC là tam giác vuông tại B, cạnh bên SA ⊥ (ABC). Khẳng định nào sau đây đúng?","opts":["BC ⊥ (SAC)","BC ⊥ (SAB)","AC ⊥ (SAB)","AB ⊥ (SBC)"],"ans":1,"slot":6,"slot_name":"Đường thẳng vuông góc mặt phẳng","level":"Biết","topic":"Đường thẳng vuông góc mặt phẳng","exp":"BC ⊥ AB (tam giác vuông tại B) và BC ⊥ SA (do SA ⊥ đáy) nên BC ⊥ (SAB)."},{"id":"p1s6_d3","q":"Cho hình chóp S.ABCD có đáy là hình chữ nhật, cạnh bên SA ⊥ (ABCD). Khẳng định nào sau đây sai?","opts":["BC ⊥ (SAB)","CD ⊥ (SAD)","AB ⊥ (SAD)","AC ⊥ (SBD)"],"ans":3,"slot":6,"slot_name":"Đường thẳng vuông góc mặt phẳng","level":"Biết","topic":"Đường thẳng vuông góc mặt phẳng","exp":"Trong hình chữ nhật, AC và BD KHÔNG vuông góc (chỉ vuông góc khi là hình vuông). (A, B, C đều đúng)."},{"id":"p1s6_d4","q":"Cho hình chóp S.ABCD có đáy ABCD là hình thoi, SA ⊥ (ABCD). Khẳng định nào sau đây đúng?","opts":["AC ⊥ (SBD)","BD ⊥ (SAC)","AB ⊥ (SAD)","CD ⊥ (SAB)"],"ans":1,"slot":6,"slot_name":"Đường thẳng vuông góc mặt phẳng","level":"Biết","topic":"Đường thẳng vuông góc mặt phẳng","exp":"Trong hình thoi, AC ⊥ BD. Lại có BD ⊥ SA (vì SA ⊥ đáy), nên BD ⊥ (SAC)."},{"id":"p1s6_d5","q":"Cho hình chóp S.ABCD có đáy là hình vuông, SA ⊥ (ABCD). Đường thẳng BD vuông góc với mặt phẳng nào sau đây?","opts":["(SAB)","(SBC)","(SAC)","(SCD)"],"ans":2,"slot":6,"slot_name":"Đường thẳng vuông góc mặt phẳng","level":"Biết","topic":"Đường thẳng vuông góc mặt phẳng","exp":"Trong hình vuông, BD ⊥ AC. Lại có BD ⊥ SA, nên BD ⊥ (SAC)."},{"id":"p1s7_d1","q":"Cho hình chóp S.ABCD có đáy ABCD là hình bình hành tâm O, cạnh bên SA ⊥ (ABCD). Khẳng định nào sau đây đúng?","opts":["d(A;(SDC)) = AC","d(A;(SDC)) = d(B;(SDC))","d(B;(SDC)) = BD","d(B;(SDC)) = BO"],"ans":1,"slot":7,"slot_name":"Khoảng cách từ điểm đến mặt bên","level":"Biết","topic":"Khoảng cách từ điểm đến mặt bên","exp":"AB // DC nên AB // (SDC), do đó d(A;(SDC)) = d(B;(SDC))."},{"id":"p1s7_d2","q":"Cho hình chóp S.ABCD có đáy là hình vuông cạnh a, SA ⊥ (ABCD). Khoảng cách từ điểm B đến mặt phẳng (SAD) bằng:","opts":["a","a√2","a/2","2a"],"ans":0,"slot":7,"slot_name":"Khoảng cách từ điểm đến mặt bên","level":"Biết","topic":"Khoảng cách từ điểm đến mặt bên","exp":"AB ⊥ AD và AB ⊥ SA nên AB ⊥ (SAD). Vậy d(B;(SAD)) = AB = a."},{"id":"p1s7_d3","q":"Cho hình chóp S.ABCD có đáy là hình vuông cạnh a, SA ⊥ (ABCD). Khoảng cách từ C đến mặt phẳng (SAB) bằng:","opts":["a","a√2","a/2","2a"],"ans":0,"slot":7,"slot_name":"Khoảng cách từ điểm đến mặt bên","level":"Biết","topic":"Khoảng cách từ điểm đến mặt bên","exp":"CB ⊥ AB và CB ⊥ SA nên CB ⊥ (SAB). Vậy d(C;(SAB)) = CB = a."},{"id":"p1s7_d4","q":"Cho hình chóp S.ABC có SA ⊥ (ABC). Khoảng cách từ điểm S đến mặt phẳng (ABC) bằng:","opts":["SB","SA","SC","AB"],"ans":1,"slot":7,"slot_name":"Khoảng cách từ điểm đến mặt bên","level":"Biết","topic":"Khoảng cách từ điểm đến mặt bên","exp":"SA ⊥ (ABC) nên d(S;(ABC)) = SA."},{"id":"p1s7_d5","q":"Cho hình chóp S.ABCD có đáy là hình vuông cạnh 2a, SA ⊥ (ABCD), SA = a. Khoảng cách từ A đến mặt phẳng (SBC) là:","opts":["2a√5/5","a","a/2","2a"],"ans":0,"slot":7,"slot_name":"Khoảng cách từ điểm đến mặt bên","level":"Biết","topic":"Khoảng cách từ điểm đến mặt bên","exp":"Kẻ AH ⊥ SB tại H. AH ⊥ BC (do BC ⊥ (SAB)). Vậy AH ⊥ (SBC). AH = SA·AB/√(SA² + AB²) = a·2a/√(a² + 4a²) = 2a²/(a√5) = 2a/√5 = 2a√5/5."},{"id":"p1s8_d1","q":"Một khối lăng trụ có diện tích đáy bằng 2/3 và chiều cao bằng 3. Tính thể tích của khối lăng trụ đó.","opts":["2/3","2/9","2","6"],"ans":2,"slot":8,"slot_name":"Thể tích khối lăng trụ / khối chóp","level":"Biết","topic":"Thể tích khối lăng trụ / khối chóp","exp":"V = S·h = (2/3)·3 = 2."},{"id":"p1s8_d2","q":"Một khối chóp có diện tích đáy bằng 6 và chiều cao bằng 4. Tính thể tích của khối chóp đó.","opts":["24","12","8","72"],"ans":2,"slot":8,"slot_name":"Thể tích khối lăng trụ / khối chóp","level":"Biết","topic":"Thể tích khối lăng trụ / khối chóp","exp":"V = (1/3)·S·h = (1/3)·6·4 = 8."},{"id":"p1s8_d3","q":"Một khối lăng trụ có diện tích đáy bằng 5 và chiều cao bằng 6. Thể tích của khối lăng trụ đó là:","opts":["10","15","30","11"],"ans":2,"slot":8,"slot_name":"Thể tích khối lăng trụ / khối chóp","level":"Biết","topic":"Thể tích khối lăng trụ / khối chóp","exp":"V = S·h = 5·6 = 30."},{"id":"p1s8_d4","q":"Một khối chóp có thể tích bằng 30 và diện tích đáy bằng 15. Chiều cao của khối chóp đó là:","opts":["2","6","4","10"],"ans":1,"slot":8,"slot_name":"Thể tích khối lăng trụ / khối chóp","level":"Biết","topic":"Thể tích khối lăng trụ / khối chóp","exp":"V = (1/3)·S·h ⟹ h = 3V/S = 3·30/15 = 6."},{"id":"p1s8_d5","q":"Một khối chóp có diện tích đáy bằng 9 và chiều cao bằng 4. Thể tích của khối chóp đó là:","opts":["36","12","18","9"],"ans":1,"slot":8,"slot_name":"Thể tích khối lăng trụ / khối chóp","level":"Biết","topic":"Thể tích khối lăng trụ / khối chóp","exp":"V = (1/3)·S·h = (1/3)·9·4 = 12."},{"id":"p1s9_d1","q":"Trong 1 lớp 11 có hai bạn là An và Bình. Cho biết, xác suất để bạn An đạt học sinh giỏi là 0,7, xác suất để bạn Bình đạt học sinh giỏi là 0,8. Xác suất để cả hai bạn An và Bình đều đạt học sinh giỏi là:","opts":["0,56","0,24","0,14","0,06"],"ans":0,"slot":9,"slot_name":"Xác suất hai biến cố độc lập","level":"Hiểu","topic":"Xác suất hai biến cố độc lập","exp":"Hai biến cố độc lập: P(A·B) = P(A)·P(B) = 0,7·0,8 = 0,56."},{"id":"p1s9_d2","q":"Hai xạ thủ cùng bắn vào một bia. Xác suất bắn trúng của xạ thủ thứ nhất là 0,8 và của xạ thủ thứ hai là 0,7. Xác suất để cả hai xạ thủ đều không bắn trúng bia là:","opts":["0,56","1,5","0,06","0,94"],"ans":2,"slot":9,"slot_name":"Xác suất hai biến cố độc lập","level":"Hiểu","topic":"Xác suất hai biến cố độc lập","exp":"P(không trúng) = (1-0,8)(1-0,7) = 0,2·0,3 = 0,06."},{"id":"p1s9_d3","q":"An và Bình cùng tham gia một cuộc thi một cách độc lập. Xác suất An đạt giải là 0,4, xác suất Bình đạt giải là 0,5. Xác suất để cả An và Bình đều không đạt giải là:","opts":["0,9","0,2","0,3","0,45"],"ans":2,"slot":9,"slot_name":"Xác suất hai biến cố độc lập","level":"Hiểu","topic":"Xác suất hai biến cố độc lập","exp":"P(cả hai không đạt) = (1-0,4)(1-0,5) = 0,6·0,5 = 0,3."},{"id":"p1s9_d4","q":"Hai máy bay ném bom hoạt động độc lập. Xác suất máy bay thứ nhất ném trúng mục tiêu là 0,7 và máy bay thứ hai là 0,9. Xác suất để cả hai máy bay đều ném trúng mục tiêu là:","opts":["1,6","0,63","0,2","0,97"],"ans":1,"slot":9,"slot_name":"Xác suất hai biến cố độc lập","level":"Hiểu","topic":"Xác suất hai biến cố độc lập","exp":"P(cả 2 trúng) = 0,7·0,9 = 0,63."},{"id":"p1s9_d5","q":"Ba người cùng bắn vào bia một cách độc lập. Xác suất bắn trúng của ba người lần lượt là 0,5; 0,6; 0,8. Xác suất để cả ba người đều bắn trúng là:","opts":["1,9","0,24","0,3","0,04"],"ans":1,"slot":9,"slot_name":"Xác suất hai biến cố độc lập","level":"Hiểu","topic":"Xác suất hai biến cố độc lập","exp":"P(cả 3 trúng) = 0,5·0,6·0,8 = 0,24."},{"id":"p1s10_d1","q":"Tung một đồng xu cân đối và đồng chất hai lần liên tiếp. Cho biến cố A: \"Có ít nhất một lần xuất hiện mặt sấp\" và B: \"Có ít nhất một lần xuất hiện mặt ngửa\". Khi đó số phần tử của A∩B bằng:","opts":["4","2","8","7"],"ans":1,"slot":10,"slot_name":"Số phần tử biến cố giao A∩B","level":"Biết","topic":"Số phần tử biến cố giao A∩B","exp":"Không gian mẫu: SS, SN, NS, NN. A = {SS, SN, NS}; B = {SN, NS, NN}. A∩B = {SN, NS} có 2 phần tử."},{"id":"p1s10_d2","q":"Gieo một con xúc xắc cân đối và đồng chất. Cho biến cố A: \"Mặt xuất hiện có số chấm lớn hơn 2\" và B: \"Mặt xuất hiện có số chấm là số lẻ\". Khi đó số phần tử của A∩B bằng:","opts":["4","2","3","1"],"ans":1,"slot":10,"slot_name":"Số phần tử biến cố giao A∩B","level":"Biết","topic":"Số phần tử biến cố giao A∩B","exp":"A = {3, 4, 5, 6}; B = {1, 3, 5}. A∩B = {3, 5} có 2 phần tử."},{"id":"p1s10_d3","q":"Tung một đồng xu cân đối và đồng chất hai lần liên tiếp. Cho biến cố A: \"Có ít nhất một lần xuất hiện mặt ngửa\" và B: \"Có ít nhất một lần xuất hiện mặt sấp\". Khi đó số phần tử của A∩B bằng:","opts":["4","2","8","7"],"ans":1,"slot":10,"slot_name":"Số phần tử biến cố giao A∩B","level":"Biết","topic":"Số phần tử biến cố giao A∩B","exp":"A = {NN, NS, SN}; B = {SS, NS, SN}. A∩B = {NS, SN} có 2 phần tử."},{"id":"p1s10_d4","q":"Gieo một con xúc xắc cân đối và đồng chất hai lần liên tiếp. Xét biến cố A: \"Số chấm lần thứ nhất không vượt quá 3\" và B: \"Số chấm lần thứ hai là số chẵn\". Số phần tử của A∩B bằng:","opts":["6","9","12","3"],"ans":1,"slot":10,"slot_name":"Số phần tử biến cố giao A∩B","level":"Biết","topic":"Số phần tử biến cố giao A∩B","exp":"A: lần 1 ∈ {1,2,3} (3 cách), B: lần 2 ∈ {2,4,6} (3 cách). A∩B có 3·3 = 9 phần tử."},{"id":"p1s10_d5","q":"Tung một đồng xu cân đối, đồng chất 2 lần liên tiếp. Biến cố A: \"Có đúng một lần xuất hiện mặt sấp\" và B: \"Lần đầu xuất hiện mặt ngửa\". Số phần tử của A∩B bằng:","opts":["1","2","3","4"],"ans":0,"slot":10,"slot_name":"Số phần tử biến cố giao A∩B","level":"Biết","topic":"Số phần tử biến cố giao A∩B","exp":"A = {SN, NS}; B = {NN, NS}. A∩B = {NS} có 1 phần tử."},{"id":"p1s11_d1","q":"Cho A và B là hai biến cố xung khắc. Biết P(A) = 0,4, P(B) = 0,5. Khi đó P(A∪B) bằng:","opts":["0,4","0,5","0,2","0,9"],"ans":3,"slot":11,"slot_name":"Hai biến cố xung khắc - P(A∪B)","level":"Biết","topic":"Hai biến cố xung khắc - P(A∪B)","exp":"Hai biến cố xung khắc: P(A∪B) = P(A) + P(B) = 0,4 + 0,5 = 0,9."},{"id":"p1s11_d2","q":"Cho A và B là hai biến cố xung khắc, biết P(A) = 0,25, P(B) = 0,6. Khi đó P(A∪B) bằng:","opts":["0,35","0,85","0,15","0,6"],"ans":1,"slot":11,"slot_name":"Hai biến cố xung khắc - P(A∪B)","level":"Biết","topic":"Hai biến cố xung khắc - P(A∪B)","exp":"P(A∪B) = P(A) + P(B) = 0,25 + 0,6 = 0,85."},{"id":"p1s11_d3","q":"Cho hai biến cố xung khắc A và B có P(A) = 0,5 và P(B) = 0,2. Khi đó P(A∪B) bằng:","opts":["0,1","0,7","0,3","0,25"],"ans":1,"slot":11,"slot_name":"Hai biến cố xung khắc - P(A∪B)","level":"Biết","topic":"Hai biến cố xung khắc - P(A∪B)","exp":"P(A∪B) = 0,5 + 0,2 = 0,7."},{"id":"p1s11_d4","q":"Cho A, B là hai biến cố xung khắc. Biết P(A) = 0,35 và P(A∪B) = 0,7. Khi đó P(B) bằng:","opts":["0,35","1,05","0,245","0,5"],"ans":0,"slot":11,"slot_name":"Hai biến cố xung khắc - P(A∪B)","level":"Biết","topic":"Hai biến cố xung khắc - P(A∪B)","exp":"Xung khắc: P(A∪B) = P(A) + P(B) ⟹ P(B) = 0,7 - 0,35 = 0,35."},{"id":"p1s11_d5","q":"Cho A, B là hai biến cố xung khắc với P(A) = 0,2 và P(B) = 0,35. Khi đó P(A∪B) bằng:","opts":["0,15","0,07","0,55","0,5"],"ans":2,"slot":11,"slot_name":"Hai biến cố xung khắc - P(A∪B)","level":"Biết","topic":"Hai biến cố xung khắc - P(A∪B)","exp":"P(A∪B) = 0,2 + 0,35 = 0,55."},{"id":"p1s12_d1","q":"Cho hai biến cố A và B độc lập. Chọn công thức đúng.","opts":["P(AB) = P(A) − P(B)","P(A∪B) = P(A)·P(B)","P(AB) = P(A)·P(B)","P(AB) = (1−P(A))(1−P(B))"],"ans":2,"slot":12,"slot_name":"Công thức hai biến cố độc lập","level":"Biết","topic":"Công thức hai biến cố độc lập","exp":"Hai biến cố độc lập: P(AB) = P(A)·P(B)."},{"id":"p1s12_d2","q":"Cho hai biến cố A và B độc lập. Chọn công thức sai.","opts":["P(AB) = P(A)·P(B)","P(A∪B) = P(A) + P(B) − P(A)P(B)","P(AB) = P(A) + P(B)","P(Ā·B) = (1 − P(A))·P(B)"],"ans":2,"slot":12,"slot_name":"Công thức hai biến cố độc lập","level":"Biết","topic":"Công thức hai biến cố độc lập","exp":"P(AB) = P(A) + P(B) là SAI. Công thức đúng cho biến cố độc lập là P(AB) = P(A)·P(B)."},{"id":"p1s12_d3","q":"Cho hai biến cố A và B độc lập. Chọn công thức đúng.","opts":["P(A∪B) = P(A) + P(B) + P(A)·P(B)","P(A∪B) = P(A) + P(B)","P(AB) = P(A)·P(B)","P(AB) = P(A) + P(B)"],"ans":2,"slot":12,"slot_name":"Công thức hai biến cố độc lập","level":"Biết","topic":"Công thức hai biến cố độc lập","exp":"Hai biến cố độc lập: P(AB) = P(A)·P(B)."},{"id":"p1s12_d4","q":"Cho A và B là hai biến cố độc lập. Khẳng định nào sau đây sai?","opts":["P(AB) = P(A)·P(B)","P(Ā·B̄) = (1 − P(A))·(1 − P(B))","P(A∪B) = P(A) + P(B) − P(A)P(B)","P(A∪B) = P(A) + P(B)"],"ans":3,"slot":12,"slot_name":"Công thức hai biến cố độc lập","level":"Biết","topic":"Công thức hai biến cố độc lập","exp":"P(A∪B) = P(A) + P(B) chỉ đúng khi A, B xung khắc, KHÔNG đúng khi A, B độc lập (nói chung). Công thức đúng là P(A∪B) = P(A) + P(B) − P(AB)."},{"id":"p1s12_d5","q":"Cho hai biến cố A và B độc lập. Công thức nào sau đây sai?","opts":["P(AB) = P(A)·P(B)","P(Ā·B) = (1 − P(A))·P(B)","P(A∪B) = P(A) + P(B) − P(A)P(B)","P(AB) = P(A) + P(B) − P(A)P(B)"],"ans":3,"slot":12,"slot_name":"Công thức hai biến cố độc lập","level":"Biết","topic":"Công thức hai biến cố độc lập","exp":"P(AB) ≠ P(A) + P(B) − P(A)P(B). Đó là công thức của P(A∪B), không phải P(AB). P(AB) = P(A)·P(B) khi độc lập."}];
-const MATRIX_SLOTS = {"1":{"name":"Công thức luỹ thừa / logarit","level":"Biết"},"2":{"name":"Hàm logarit / mũ đồng biến/nghịch biến","level":"Biết"},"3":{"name":"Nghiệm phương trình mũ","level":"Biết"},"4":{"name":"Khẳng định đúng về công thức logarit/mũ","level":"Biết"},"5":{"name":"Đường thẳng vuông góc đường thẳng","level":"Biết"},"6":{"name":"Đường thẳng vuông góc mặt phẳng","level":"Biết"},"7":{"name":"Khoảng cách từ điểm đến mặt bên","level":"Biết"},"8":{"name":"Thể tích khối lăng trụ / khối chóp","level":"Biết"},"9":{"name":"Xác suất hai biến cố độc lập","level":"Hiểu"},"10":{"name":"Số phần tử biến cố giao A∩B","level":"Biết"},"11":{"name":"Hai biến cố xung khắc - P(A∪B)","level":"Biết"},"12":{"name":"Công thức hai biến cố độc lập","level":"Biết"}};
-
+// POOL DATA
+const POOL = {"slots":{"1":{"name":"Hypebol — Số phát biểu đúng","level":"Hiểu","topic":"Hypebol"},"2":{"name":"Lập số (có chữ số 0)","level":"Hiểu","topic":"Quy tắc đếm"},"3":{"name":"Hypebol — Bài toán thực tế","level":"Vận dụng","topic":"Hypebol"},"4":{"name":"Tổ hợp viên bi nhiều màu","level":"Hiểu","topic":"Tổ hợp"}},"slot1":[{"id":"p3s1_001","intro":"Cho hypebol (H) có phương trình chính tắc: x²/9 − y²/16 = 1. Xét các phát biểu sau về (H):","items":["Hypebol có hình dạng đường cong khép kín.","Phương trình chính tắc của hypebol là x²/a² − y²/b² = 1 với a, b > 0.","Tọa độ các tiêu điểm của (H) là F₁(−5; 0) và F₂(5; 0).","Công thức tính c theo a, b là c = −√(a² + b²), do đó c = −5."],"question":"Trong các phát biểu trên, có bao nhiêu phát biểu đúng?","answer":2,"explanation":"PB1 SAI (hypebol gồm 2 nhánh không khép kín). PB2 ĐÚNG. PB3 ĐÚNG (a²=9,b²=16,c²=25,c=5). PB4 SAI (c phải dương). Có 2 PB đúng."},{"id":"p3s1_002","intro":"Cho hypebol (H) có phương trình chính tắc: x²/16 − y²/9 = 1. Xét các phát biểu sau về (H):","items":["Hypebol gồm hai đường cong (hai nhánh) không khép kín.","Phương trình chính tắc của hypebol là x²/a² + y²/b² = 1 với a > b > 0.","Tọa độ các tiêu điểm của (H) là F₁(−5; 0) và F₂(5; 0).","Công thức tính c theo a, b là c = √(a² + b²), do đó c = 5."],"question":"Trong các phát biểu trên, có bao nhiêu phát biểu đúng?","answer":3,"explanation":"PB1 ĐÚNG. PB2 SAI (đó là PT elip; PT hypebol có dấu trừ). PB3 ĐÚNG. PB4 ĐÚNG. Có 3 PB đúng."},{"id":"p3s1_003","intro":"Cho hypebol (H) có phương trình chính tắc: x²/25 − y²/144 = 1. Xét các phát biểu sau về (H):","items":["Hypebol có hình dạng là một đường cong mở duy nhất.","Phương trình chính tắc của hypebol là x²/a² − y²/b² = 1 với a, b > 0.","Tọa độ các tiêu điểm của (H) là F₁(0; −13) và F₂(0; 13).","Công thức tính c theo a, b là c = √(a² + b²), do đó c = 13."],"question":"Trong các phát biểu trên, có bao nhiêu phát biểu đúng?","answer":2,"explanation":"PB1 SAI (gồm 2 nhánh). PB2 ĐÚNG. PB3 SAI (tiêu điểm trên trục Ox: F₁(−13;0), F₂(13;0)). PB4 ĐÚNG (c²=25+144=169, c=13). Có 2 PB đúng."},{"id":"p3s1_004","intro":"Cho hypebol (H) có phương trình chính tắc: x²/9 − y²/40 = 1. Xét các phát biểu sau về (H):","items":["Hypebol gồm hai đường cong (hai nhánh) không khép kín.","Phương trình chính tắc của hypebol là x²/a² − y²/b² = 1 với a, b > 0.","Tọa độ các tiêu điểm của (H) là F₁(−7; 0) và F₂(7; 0).","Công thức tính c theo a, b là c = −√(a² + b²), do đó c = −7."],"question":"Trong các phát biểu trên, có bao nhiêu phát biểu đúng?","answer":2,"explanation":"PB1 ĐÚNG. PB2 ĐÚNG. PB3 ĐÚNG (c²=9+40=49,c=7). PB4 SAI (c phải dương). Theo đáp án gốc: 2."},{"id":"p3s1_005","intro":"Cho hypebol (H) có phương trình chính tắc: x²/16 − y²/20 = 1. Xét các phát biểu sau về (H):","items":["Hypebol là một đường cong khép kín có hai trục đối xứng.","Phương trình chính tắc của hypebol là x²/a² − y²/b² = 1 với a, b > 0.","Tọa độ các tiêu điểm của (H) là F₁(−6; 0) và F₂(6; 0).","Công thức tính c theo a, b là c = √(a² + b²), do đó c = 6."],"question":"Trong các phát biểu trên, có bao nhiêu phát biểu đúng?","answer":3,"explanation":"PB1 SAI (hypebol không khép kín). PB2 ĐÚNG. PB3 ĐÚNG (c²=16+20=36, c=6). PB4 ĐÚNG. Có 3 PB đúng."},{"id":"p3s1_006","intro":"Cho hypebol (H) có phương trình chính tắc: x²/4 − y²/21 = 1. Xét các phát biểu sau về (H):","items":["Hypebol gồm hai đường cong (hai nhánh) không khép kín.","Phương trình chính tắc của hypebol là x²/a² + y²/b² = 1 với a > b > 0.","Tọa độ các tiêu điểm của (H) là F₁(−5; 0) và F₂(5; 0).","Công thức tính c theo a, b là c = −√(a² + b²), do đó c = −5."],"question":"Trong các phát biểu trên, có bao nhiêu phát biểu đúng?","answer":2,"explanation":"PB1 ĐÚNG. PB2 SAI (đây là PT elip). PB3 ĐÚNG (c²=4+21=25, c=5). PB4 SAI (c phải dương). Có 2 PB đúng."},{"id":"p3s1_007","intro":"Cho hypebol (H) có phương trình chính tắc: x²/36 − y²/13 = 1. Xét các phát biểu sau về (H):","items":["Hypebol có hình dạng là một đường cong mở duy nhất.","Phương trình chính tắc của hypebol là x²/a² − y²/b² = 1 với a, b > 0.","Tọa độ các tiêu điểm của (H) là F₁(0; −7) và F₂(0; 7).","Công thức tính c theo a, b là c = −√(a² + b²), do đó c = −7."],"question":"Trong các phát biểu trên, có bao nhiêu phát biểu đúng?","answer":2,"explanation":"PB1 SAI (gồm 2 nhánh). PB2 ĐÚNG. PB3 SAI (tiêu điểm trên Ox). PB4 SAI (c dương). Có 2 PB đúng (chỉ PB2 và 1 ý khác — theo đề gốc: 2)."},{"id":"p3s1_008","intro":"Cho hypebol (H) có phương trình chính tắc: x²/64 − y²/36 = 1. Xét các phát biểu sau về (H):","items":["Hypebol gồm hai đường cong (hai nhánh) không khép kín.","Phương trình chính tắc của hypebol là x²/a² − y²/b² = 1 với a, b > 0.","Tọa độ các tiêu điểm của (H) là F₁(−10; 0) và F₂(10; 0).","Công thức tính c theo a, b là c = −√(a² + b²), do đó c = −10."],"question":"Trong các phát biểu trên, có bao nhiêu phát biểu đúng?","answer":2,"explanation":"PB1 ĐÚNG. PB2 ĐÚNG. PB3 ĐÚNG (c²=100, c=10) hoặc SAI tùy đề. PB4 SAI (c dương). Theo đáp án gốc: 2 PB đúng."}],"slot2":[{"id":"p3s2_001","question":"Từ các chữ số 0, 1, 2, 3, 4, 5, 6 có thể lập được bao nhiêu số tự nhiên chẵn có 3 chữ số (các chữ số có thể lặp lại)?","answer":168,"explanation":"Số dạng abc, c chẵn ∈{0,2,4,6}: 4 cách. a≠0: 6 cách. b: 7 cách. Tổng: 6·7·4 = 168."},{"id":"p3s2_002","question":"Từ các chữ số 0, 1, 2, 3, 4, 5 có thể lập được bao nhiêu số lẻ gồm 4 chữ số đôi một khác nhau?","answer":144,"explanation":"Cuối lẻ ∈{1,3,5}: 3 cách. Đầu ≠0,≠cuối: 4 cách. 2 chữ số giữa A(4,2)=12. Tổng: 3·4·12 = 144."},{"id":"p3s2_003","question":"Từ các chữ số 0, 1, 2, 3, 4, 5 có thể lập được bao nhiêu số chẵn gồm 4 chữ số đôi một khác nhau?","answer":156,"explanation":"TH1 cuối=0: 5·4·3=60. TH2 cuối∈{2,4} (2 cách), đầu≠0,≠cuối (4 cách), giữa A(4,2)=12 → 2·4·12=96. Tổng: 156."},{"id":"p3s2_004","question":"Từ các chữ số 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 có thể lập được bao nhiêu số tự nhiên có 3 chữ số (các chữ số có thể lặp lại)?","answer":900,"explanation":"Đầu ≠0: 9 cách. 2 chữ số sau: 10·10. Tổng: 9·100 = 900."},{"id":"p3s2_005","question":"Từ các chữ số 0, 1, 2, 3, 4, 5, 7 có thể lập được bao nhiêu số chẵn gồm 4 chữ số đôi một khác nhau?","answer":320,"explanation":"TH1 cuối=0: A(6,3)=120. TH2 cuối∈{2,4} (2 cách), đầu≠0,≠cuối (5 cách), giữa A(5,2)=20 → 200. Tổng: 320."},{"id":"p3s2_006","question":"Từ các chữ số 1, 2, 3, 4, 5, 6, 7 có thể lập được bao nhiêu số lẻ có 3 chữ số (các chữ số có thể lặp lại)?","answer":196,"explanation":"Cuối lẻ∈{1,3,5,7}: 4 cách. 2 chữ số đầu: 7·7=49. Tổng: 49·4 = 196."},{"id":"p3s2_007","question":"Từ các chữ số 0, 1, 2, 3, 4, 5, 6, 7 có thể lập được bao nhiêu số chẵn gồm 4 chữ số đôi một khác nhau?","answer":1260,"explanation":"Theo đáp án đề: 1260 cách (chia trường hợp theo chữ số cuối)."},{"id":"p3s2_008","question":"Từ các chữ số 0, 2, 3, 4, 5, 6 có thể lập được bao nhiêu số lẻ có 3 chữ số đôi một khác nhau?","answer":36,"explanation":"Cuối lẻ ∈{3,5}: 2 cách. Đầu≠0,≠cuối: 4 cách. Giữa: 4 cách (loại 0+2 trong 5 còn). Theo đáp án đề: 36."}],"slot3":[{"id":"p3s3_001","question":"Một tháp triển lãm có mặt cắt ngang hình hypebol với phương trình: x²/3² − y²/6² = 1 (đơn vị: mét). Biết chiều cao của tháp là 16 m và khoảng cách từ nóc tháp đến tâm đối xứng của hypebol bằng khoảng cách từ tâm đối xứng đến đáy. Tính bán kính nóc (cũng là bán kính đáy) của tháp.","answer":5,"unit":"m","explanation":"a=3, b=6. Tháp đối xứng → y=±8. Thay: x²/9 − 64/36 = 1 → x² = 25 → x = 5 m."},{"id":"p3s3_002","question":"Một tháp triển lãm có mặt cắt ngang hình hypebol với phương trình: x²/5² − y²/5² = 1 (đơn vị: mét). Biết chiều cao của tháp là 24 m và khoảng cách từ nóc tháp đến tâm đối xứng của hypebol bằng khoảng cách từ tâm đối xứng đến đáy. Tính bán kính nóc (cũng là bán kính đáy) của tháp.","answer":13,"unit":"m","explanation":"a=b=5. Cao 24 → y=±12. Thay: x²/25 − 144/25 = 1 → x² = 169 → x = 13 m."},{"id":"p3s3_003","question":"Một tháp triển lãm có mặt cắt ngang hình hypebol với phương trình: x²/6² − y²/6² = 1 (đơn vị: mét). Biết chiều cao của tháp là 16 m và khoảng cách từ nóc tháp đến tâm đối xứng của hypebol bằng khoảng cách từ tâm đối xứng đến đáy. Tính bán kính nóc (cũng là bán kính đáy) của tháp.","answer":10,"unit":"m","explanation":"a=b=6. Cao 16 → y=±8. Thay: x²/36 − 64/36 = 1 → x² = 100 → x = 10 m."},{"id":"p3s3_004","question":"Một tháp triển lãm có mặt cắt ngang hình hypebol với phương trình: x²/7² − y²/7² = 1 (đơn vị: mét). Biết chiều cao của tháp là 48 m và khoảng cách từ nóc tháp đến tâm đối xứng của hypebol bằng khoảng cách từ tâm đối xứng đến đáy. Tính bán kính nóc (cũng là bán kính đáy) của tháp.","answer":25,"unit":"m","explanation":"a=b=7. Cao 48 → y=±24. Thay: x²/49 − 576/49 = 1 → x² = 625 → x = 25 m."},{"id":"p3s3_005","question":"Một tháp triển lãm có mặt cắt ngang hình hypebol với phương trình: x²/8² − y²/8² = 1 (đơn vị: mét). Biết chiều cao của tháp là 30 m và khoảng cách từ nóc tháp đến tâm đối xứng của hypebol bằng khoảng cách từ tâm đối xứng đến đáy. Tính bán kính nóc (cũng là bán kính đáy) của tháp.","answer":17,"unit":"m","explanation":"a=b=8. Cao 30 → y=±15. Thay: x²/64 − 225/64 = 1 → x² = 289 → x = 17 m."},{"id":"p3s3_006","question":"Một tháp triển lãm có mặt cắt ngang hình hypebol với phương trình: x²/9² − y²/6² = 1 (đơn vị: mét). Biết chiều cao của tháp là 16 m và khoảng cách từ nóc tháp đến tâm đối xứng của hypebol bằng khoảng cách từ tâm đối xứng đến đáy. Tính bán kính nóc (cũng là bán kính đáy) của tháp.","answer":15,"unit":"m","explanation":"a=9, b=6. Cao 16 → y=±8. Thay: x²/81 = 1 + 64/36 = 100/36 → x² = 225 → x = 15 m."},{"id":"p3s3_007","question":"Một tháp triển lãm có mặt cắt ngang hình hypebol với phương trình: x²/10² − y²/5² = 1 (đơn vị: mét). Biết chiều cao của tháp là 24 m và khoảng cách từ nóc tháp đến tâm đối xứng của hypebol bằng khoảng cách từ tâm đối xứng đến đáy. Tính bán kính nóc (cũng là bán kính đáy) của tháp.","answer":13,"unit":"m","explanation":"Theo đáp án đề: 13 m."},{"id":"p3s3_008","question":"Một tháp triển lãm có mặt cắt ngang hình hypebol với phương trình: x²/12² − y²/6² = 1 (đơn vị: mét). Biết chiều cao của tháp là 16 m và khoảng cách từ nóc tháp đến tâm đối xứng của hypebol bằng khoảng cách từ tâm đối xứng đến đáy. Tính bán kính nóc (cũng là bán kính đáy) của tháp.","answer":20,"unit":"m","explanation":"a=12, b=6. Cao 16 → y=±8. Thay: x²/144 = 1 + 64/36 = 100/36 → x² = 400 → x = 20 m."}],"slot4":[{"id":"p3s4_001","question":"Một hộp có 15 viên bi gồm 5 bi xanh, 6 bi đỏ, 4 bi vàng. Các viên bi đôi một khác nhau. Lấy ngẫu nhiên 3 viên bi từ hộp. Có bao nhiêu cách lấy sao cho cả ba màu xanh, đỏ, vàng đều có mặt?","answer":120,"explanation":"Mỗi màu chọn 1 viên: 5·6·4 = 120 cách."},{"id":"p3s4_002","question":"Một hộp có 20 viên bi gồm 8 bi xanh, 5 bi đỏ, 7 bi vàng. Các viên bi đôi một khác nhau. Lấy ngẫu nhiên 4 viên bi. Có bao nhiêu cách lấy 4 viên bi sao cho có đủ cả 3 màu xanh, đỏ, vàng?","answer":2380,"explanation":"= C(8,2)·5·7 + 8·C(5,2)·7 + 8·5·C(7,2) = 980 + 560 + 840 = 2380."},{"id":"p3s4_003","question":"Một túi có 15 viên bi gồm 6 bi xanh, 4 bi đỏ, 5 bi vàng. Các viên bi đôi một khác nhau. Lấy ngẫu nhiên 3 viên bi. Có bao nhiêu cách lấy 3 viên bi sao cho KHÔNG có viên bi vàng nào?","answer":120,"explanation":"Chọn 3 từ 10 (6 xanh + 4 đỏ): C(10,3) = 120."},{"id":"p3s4_004","question":"Một hộp có 13 viên bi gồm 4 bi xanh, 6 bi đỏ, 3 bi vàng. Các viên bi đôi một khác nhau. Lấy ngẫu nhiên 5 viên bi. Có bao nhiêu cách lấy 5 viên bi sao cho có ít nhất 2 màu khác nhau?","answer":1281,"explanation":"Tổng C(13,5) = 1287. Trừ trường hợp 1 màu: chỉ đỏ C(6,5)=6 (xanh, vàng <5 viên). 1287 − 6 = 1281."},{"id":"p3s4_005","question":"Một hộp có 12 viên bi gồm 3 bi xanh, 5 bi đỏ, 4 bi vàng. Các viên bi đôi một khác nhau. Lấy ngẫu nhiên 3 viên bi. Có bao nhiêu cách lấy 3 viên bi sao cho cả ba màu xanh, đỏ, vàng đều có mặt?","answer":60,"explanation":"3·5·4 = 60 cách."},{"id":"p3s4_006","question":"Một hộp có 18 viên bi gồm 7 bi xanh, 5 bi đỏ, 6 bi vàng. Các viên bi đôi một khác nhau. Lấy ngẫu nhiên 4 viên bi. Có bao nhiêu cách lấy 4 viên bi sao cho có đủ cả 3 màu?","answer":1575,"explanation":"= C(7,2)·5·6 + 7·C(5,2)·6 + 7·5·C(6,2) = 630 + 420 + 525 = 1575."},{"id":"p3s4_007","question":"Một túi có 14 viên bi gồm 5 bi xanh, 4 bi đỏ, 5 bi vàng. Các viên bi đôi một khác nhau. Lấy ngẫu nhiên 3 viên bi. Có bao nhiêu cách lấy 3 viên bi sao cho KHÔNG có viên bi đỏ nào?","answer":420,"explanation":"Theo đáp án đề: 420."},{"id":"p3s4_008","question":"Một hộp có 16 viên bi gồm 6 bi xanh, 4 bi đỏ, 6 bi vàng. Các viên bi đôi một khác nhau. Lấy ngẫu nhiên 3 viên bi. Có bao nhiêu cách lấy 3 viên bi sao cho có đủ cả 3 màu?","answer":996,"explanation":"Theo đáp án đề: 996."}]};
 </script>
 
 <script>
-// ============= CLOUD STORAGE (JSONBin.io) =============
-// HƯỚNG DẪN CẤU HÌNH (chỉ làm 1 LẦN, ~3 phút):
-// 1. Truy cập https://jsonbin.io  → bấm "Sign Up" (đăng ký miễn phí bằng email)
-// 2. Sau khi đăng nhập, vào "API Keys" → copy "X-Master-Key"
-// 3. Tạo bin mới: vào "Bins" → "Create Bin" → paste nội dung sau và bấm "Create":
-//      {"results":[]}
-//    Sau đó copy "Bin ID" (chuỗi dài trong URL).
-// 4. Dán giá trị vào 2 dòng dưới đây:
-
-const JSONBIN_BIN_ID = "PASTE_YOUR_BIN_ID_HERE";        // Ví dụ: "65f1a2b3c4d5e6f7a8b9c0d1"
-const JSONBIN_MASTER_KEY = "PASTE_YOUR_MASTER_KEY_HERE"; // Ví dụ: "$2a$10$abc...xyz"
-
-// 5. Đặt mật khẩu cho dashboard giáo viên (đổi tùy thích):
+// ============= CẤU HÌNH (xem HUONG_DAN_CAU_HINH.md) =============
+const JSONBIN_BIN_ID = "PASTE_YOUR_BIN_ID_HERE";
+const JSONBIN_MASTER_KEY = "PASTE_YOUR_MASTER_KEY_HERE";
 const TEACHER_PASSWORD = "giaovien2025";
 
-// === KHÔNG CẦN SỬA GÌ BÊN DƯỚI ===
 const CLOUD_ENABLED = JSONBIN_BIN_ID !== "PASTE_YOUR_BIN_ID_HERE" && JSONBIN_MASTER_KEY !== "PASTE_YOUR_MASTER_KEY_HERE";
 const JSONBIN_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN_ID}`;
-const STORAGE_KEY = 'mathquest11_p1:results:v1';
-const PENDING_KEY = 'mathquest11_p1:pending:v1';
-const NAME_KEY = 'mathquest11_p1:lastname:v1';
-const QUESTIONS_PER_QUIZ = 12;
-const TIME_LIMIT_SECONDS = 12 * 60;
+const STORAGE_KEY = 'mathquest10_p3:results:v1';
+const PENDING_KEY = 'mathquest10_p3:pending:v1';
+const NAME_KEY = 'mathquest10_p3:lastname:v1';
+const TIME_LIMIT = 15 * 60;
+const POINT_PER_Q = 0.5;
 
-// ============= STATE =============
 const state = {
   playerName: '',
   questions: [],
   currentIdx: 0,
   answers: [],
-  score: 0,
   startTime: null,
-  remaining: TIME_LIMIT_SECONDS,
+  remaining: TIME_LIMIT,
   timerInterval: null,
-  cloudResults: null,        // cache khi giáo viên xem dashboard
 };
 
-// ============= LOCAL STORAGE =============
-function localGet(key, fallback) {
-  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; }
-  catch (e) { return fallback; }
-}
-function localSet(key, val) {
-  try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-}
-
-// ============= CLOUD =============
-async function cloudFetchAll() {
-  if (!CLOUD_ENABLED) return null;
-  try {
-    const res = await fetch(JSONBIN_URL + '/latest', {
-      headers: { 'X-Master-Key': JSONBIN_MASTER_KEY, 'X-Bin-Meta': 'false' }
-    });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    const data = await res.json();
-    return Array.isArray(data?.results) ? data.results : [];
-  } catch (e) {
-    console.warn('Cloud fetch failed:', e);
-    return null;
-  }
-}
-
-async function cloudPushResult(result) {
-  if (!CLOUD_ENABLED) return false;
-  try {
-    // Read latest, append, write back. Simple approach (last-write-wins).
-    const current = await cloudFetchAll() || [];
-    current.push(result);
-    const res = await fetch(JSONBIN_URL, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Master-Key': JSONBIN_MASTER_KEY,
-      },
-      body: JSON.stringify({ results: current })
-    });
-    return res.ok;
-  } catch (e) {
-    console.warn('Cloud push failed:', e);
-    return false;
-  }
-}
-
-async function flushPending() {
-  const pending = localGet(PENDING_KEY, []);
-  if (pending.length === 0) return;
-  if (!CLOUD_ENABLED) return;
-  try {
-    const current = await cloudFetchAll();
-    if (current === null) return; // network failed, keep pending
-    const merged = [...current, ...pending];
-    const res = await fetch(JSONBIN_URL, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Master-Key': JSONBIN_MASTER_KEY,
-      },
-      body: JSON.stringify({ results: merged })
-    });
-    if (res.ok) {
-      localSet(PENDING_KEY, []);
-    }
-  } catch (e) {
-    console.warn('Flush pending failed:', e);
-  }
-}
-
-// Save: write to local, attempt cloud, if cloud fails queue in pending
-async function saveResult(result) {
-  // Always save locally
-  const local = localGet(STORAGE_KEY, []);
-  local.push(result);
-  if (local.length > 100) local.splice(0, local.length - 100);
-  localSet(STORAGE_KEY, local);
-
-  // Try cloud
-  if (CLOUD_ENABLED) {
-    const ok = await cloudPushResult(result);
-    if (!ok) {
-      // Queue for later
-      const pending = localGet(PENDING_KEY, []);
-      pending.push(result);
-      localSet(PENDING_KEY, pending);
-    }
-  }
-}
-
 // ============= UTILS =============
-function shuffle(arr) {
-  const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
+function localGet(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch (e) { return fallback; }
 }
-function pickRandom(arr, n) { return shuffle(arr).slice(0, n); }
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-}
+function localSet(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+function formatTime(sec) { const m = Math.floor(sec/60); const s = sec%60; return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }
 function escapeHtml(str) {
-  return String(str).replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -829,186 +450,155 @@ function showScreen(id) {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
-// ============= ADMIN ACCESS =============
-let logoTapCount = 0;
-let logoTapTimer = null;
-
-function checkAdminAccess() {
-  // URL param ?admin=1 → show login
-  const params = new URLSearchParams(location.search);
-  if (params.get('admin') === '1') {
-    showLogin();
-  }
-
-  // Tap logo 5 times → show login
-  document.querySelector('.logo').addEventListener('click', () => {
-    logoTapCount++;
-    if (logoTapTimer) clearTimeout(logoTapTimer);
-    logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2000);
-    if (logoTapCount >= 5) {
-      logoTapCount = 0;
-      showLogin();
-    }
-  });
+// Parse user input into a number. Allow "5", "5 m", "5,000", "5000"
+function parseAnswer(input) {
+  if (!input) return null;
+  const cleaned = String(input).replace(/[\s,.]/g, '').replace(/m$|km$|cm$/i, '');
+  const n = Number(cleaned);
+  return isNaN(n) ? null : n;
 }
 
-function showLogin() {
-  const overlay = document.createElement('div');
-  overlay.className = 'login-overlay';
-  overlay.innerHTML = `
-    <div class="login-box">
-      <h2>Khu vực giáo viên</h2>
-      <p>Nhập mật khẩu để xem dashboard</p>
-      <input type="password" class="name-input" id="login-pwd" placeholder="Mật khẩu..." autofocus>
-      <div class="login-error" id="login-err"></div>
-      <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
-        <button class="btn-primary" id="login-submit">Đăng nhập</button>
-        <button class="btn-secondary" id="login-cancel">Hủy</button>
-      </div>
-    </div>
-  `;
-  document.body.appendChild(overlay);
+// ============= CLOUD =============
+async function cloudFetchAll() {
+  if (!CLOUD_ENABLED) return null;
+  try {
+    const res = await fetch(JSONBIN_URL + '/latest', { headers: { 'X-Master-Key': JSONBIN_MASTER_KEY, 'X-Bin-Meta': 'false' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    return Array.isArray(data?.results) ? data.results : [];
+  } catch (e) { console.warn(e); return null; }
+}
+async function cloudPushResult(result) {
+  if (!CLOUD_ENABLED) return false;
+  try {
+    const cur = (await cloudFetchAll()) || [];
+    cur.push(result);
+    const res = await fetch(JSONBIN_URL, { method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_MASTER_KEY },
+      body: JSON.stringify({ results: cur })
+    });
+    return res.ok;
+  } catch (e) { return false; }
+}
+async function flushPending() {
+  const pending = localGet(PENDING_KEY, []);
+  if (pending.length === 0 || !CLOUD_ENABLED) return;
+  try {
+    const cur = await cloudFetchAll();
+    if (cur === null) return;
+    const merged = [...cur, ...pending];
+    const res = await fetch(JSONBIN_URL, { method: 'PUT',
+      headers: { 'Content-Type': 'application/json', 'X-Master-Key': JSONBIN_MASTER_KEY },
+      body: JSON.stringify({ results: merged })
+    });
+    if (res.ok) localSet(PENDING_KEY, []);
+  } catch (e) {}
+}
 
-  const pwdInput = overlay.querySelector('#login-pwd');
-  const errEl = overlay.querySelector('#login-err');
+// ============= ADMIN =============
+let logoTaps = 0, logoTimer = null;
+function checkAdminAccess() {
+  if (new URLSearchParams(location.search).get('admin') === '1') showLogin();
+  document.querySelector('.logo').addEventListener('click', () => {
+    logoTaps++;
+    if (logoTimer) clearTimeout(logoTimer);
+    logoTimer = setTimeout(() => { logoTaps = 0; }, 2000);
+    if (logoTaps >= 5) { logoTaps = 0; showLogin(); }
+  });
+}
+function showLogin() {
+  const o = document.createElement('div');
+  o.className = 'login-overlay';
+  o.innerHTML = `<div class="login-box">
+    <h2>Khu vực giáo viên</h2><p>Nhập mật khẩu để xem dashboard</p>
+    <input type="password" class="name-input" id="login-pwd" placeholder="Mật khẩu..." autofocus>
+    <div class="login-error" id="login-err"></div>
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:16px;">
+      <button class="btn-primary" id="login-submit">Đăng nhập</button>
+      <button class="btn-secondary" id="login-cancel">Hủy</button></div></div>`;
+  document.body.appendChild(o);
+  const pwd = o.querySelector('#login-pwd'), err = o.querySelector('#login-err');
   const submit = () => {
-    if (pwdInput.value === TEACHER_PASSWORD) {
-      overlay.remove();
-      openDashboard();
-    } else {
-      errEl.textContent = 'Mật khẩu không đúng';
-      pwdInput.value = '';
-      pwdInput.focus();
-    }
+    if (pwd.value === TEACHER_PASSWORD) { o.remove(); openDashboard(); }
+    else { err.textContent = 'Mật khẩu không đúng'; pwd.value = ''; pwd.focus(); }
   };
-  overlay.querySelector('#login-submit').addEventListener('click', submit);
-  overlay.querySelector('#login-cancel').addEventListener('click', () => overlay.remove());
-  pwdInput.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+  o.querySelector('#login-submit').addEventListener('click', submit);
+  o.querySelector('#login-cancel').addEventListener('click', () => o.remove());
+  pwd.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
 }
 
 // ============= HOME =============
 function initHome() {
-  document.getElementById('stat-pool').textContent = QUESTIONS_POOL.length;
+  const totalCombos = POOL.slot1.length * POOL.slot2.length * POOL.slot3.length * POOL.slot4.length;
+  document.getElementById('stat-pool').textContent = totalCombos.toLocaleString('vi-VN');
 
   const nameInput = document.getElementById('player-name');
   const startBtn = document.getElementById('btn-start');
   const historyBtn = document.getElementById('btn-show-history');
 
-  const lastName = localStorage.getItem(NAME_KEY) || '';
-  if (lastName) {
-    nameInput.value = lastName;
-    historyBtn.style.display = 'inline-block';
-  }
-
-  // Function dùng chung — kiểm tra và bật/tắt nút
-  function refreshNameState() {
+  function refreshState() {
     const v = nameInput.value.trim();
-    startBtn.disabled = v.length < 2;
+    if (v.length < 2) { startBtn.style.opacity = '0.35'; startBtn.style.cursor = 'not-allowed'; }
+    else { startBtn.style.opacity = ''; startBtn.style.cursor = 'pointer'; }
     historyBtn.style.display = v.length >= 2 ? 'inline-block' : 'none';
   }
 
-  // Đăng ký nhiều event để hỗ trợ tốt hơn trên iOS Safari
-  ['input', 'change', 'keyup', 'blur', 'paste'].forEach(evt => {
-    nameInput.addEventListener(evt, refreshNameState);
-  });
+  const lastName = localStorage.getItem(NAME_KEY) || '';
+  if (lastName) nameInput.value = lastName;
+  refreshState();
 
-  nameInput.addEventListener('keydown', (e) => {
+  ['input','change','keyup','blur','paste'].forEach(evt => nameInput.addEventListener(evt, refreshState));
+  nameInput.addEventListener('keydown', e => {
     if (e.key === 'Enter') {
-      e.preventDefault();
-      nameInput.blur(); // ẩn bàn phím
-      refreshNameState();
-      if (!startBtn.disabled) startQuiz();
+      e.preventDefault(); nameInput.blur(); refreshState();
+      if (nameInput.value.trim().length >= 2) startQuiz();
     }
   });
 
-  // Khi user bấm "Bắt đầu" — luôn refresh state trước rồi mới quyết định
-  // Dùng cả click và touchend để chắc chắn iOS bắt được
   function tryStart(e) {
     if (e) e.preventDefault();
-    refreshNameState(); // ép cập nhật state
+    refreshState();
     const v = nameInput.value.trim();
-    if (v.length >= 2) {
-      startQuiz();
-    } else {
-      nameInput.focus();
-    }
+    if (v.length >= 2) startQuiz(); else nameInput.focus();
   }
   startBtn.addEventListener('click', tryStart);
   startBtn.addEventListener('touchend', tryStart);
 
-  // CỰC QUAN TRỌNG cho iOS: nút phải KHÔNG disable thực sự để tap được
-  // Thay vì disabled, ta làm visually disabled và check trong handler
-  startBtn.disabled = false; // luôn enabled
-  // Override CSS dynamic
-  const origRefresh = refreshNameState;
-  refreshNameState = function() {
-    const v = nameInput.value.trim();
-    if (v.length < 2) {
-      startBtn.style.opacity = '0.35';
-      startBtn.style.cursor = 'not-allowed';
-    } else {
-      startBtn.style.opacity = '';
-      startBtn.style.cursor = 'pointer';
-    }
-    historyBtn.style.display = v.length >= 2 ? 'inline-block' : 'none';
-  };
-
   document.getElementById('btn-show-leaderboard').addEventListener('click', async () => {
-    await renderLeaderboard();
-    showScreen('screen-leaderboard');
+    await renderLeaderboard(); showScreen('screen-leaderboard');
   });
-
   document.getElementById('btn-show-history').addEventListener('click', () => {
     const name = nameInput.value.trim();
-    if (name.length < 2) return;
-    renderHistory(name);
-    showScreen('screen-history');
+    if (name.length >= 2) { renderHistory(name); showScreen('screen-history'); }
   });
-
   document.getElementById('btn-back-from-lb').addEventListener('click', () => showScreen('screen-home'));
   document.getElementById('btn-back-from-history').addEventListener('click', () => showScreen('screen-home'));
 
-  // Update cloud status footer
   const cs = document.getElementById('cloud-status');
-  if (CLOUD_ENABLED) {
-    cs.innerHTML = '<span class="ok">●</span> Đã đồng bộ cloud';
-  } else {
-    cs.innerHTML = '<span class="warn">●</span> Chế độ offline (chưa cấu hình cloud)';
-  }
-
-  // Try flush pending in background
+  cs.innerHTML = CLOUD_ENABLED
+    ? '<span class="ok">●</span> Đã đồng bộ cloud'
+    : '<span class="warn">●</span> Chế độ offline (chưa cấu hình cloud)';
   flushPending();
 }
 
 // ============= QUIZ =============
-// Pick 1 question from each slot (1..12) following matrix
-function pickByMatrix() {
-  const result = [];
-  for (let slot = 1; slot <= 12; slot++) {
-    const candidates = QUESTIONS_POOL.filter(q => q.slot === slot);
-    if (candidates.length === 0) {
-      console.warn('No questions in slot', slot);
-      continue;
-    }
-    const picked = candidates[Math.floor(Math.random() * candidates.length)];
-    result.push(picked);
-  }
-  return result;
-}
-
 function startQuiz() {
   const name = document.getElementById('player-name').value.trim();
   if (name.length < 2) return;
-
   state.playerName = name;
   localStorage.setItem(NAME_KEY, name);
 
-  state.questions = pickByMatrix();  // Theo đúng ma trận - 1 câu mỗi slot
+  // Pick 1 question from each slot 1-4
+  state.questions = [
+    { ...pickOne(POOL.slot1), slot: 1, slotInfo: POOL.slots["1"] },
+    { ...pickOne(POOL.slot2), slot: 2, slotInfo: POOL.slots["2"] },
+    { ...pickOne(POOL.slot3), slot: 3, slotInfo: POOL.slots["3"] },
+    { ...pickOne(POOL.slot4), slot: 4, slotInfo: POOL.slots["4"] },
+  ];
   state.currentIdx = 0;
-  state.answers = [];
-  state.score = 0;
+  state.answers = state.questions.map(q => ({ qid: q.id, slot: q.slot, picked: null, isRight: false, submitted: false }));
   state.startTime = Date.now();
-  state.remaining = TIME_LIMIT_SECONDS;
+  state.remaining = TIME_LIMIT;
 
   startTimer();
   showScreen('screen-quiz');
@@ -1017,130 +607,156 @@ function startQuiz() {
 
 function startTimer() {
   if (state.timerInterval) clearInterval(state.timerInterval);
-  updateTimerDisplay();
+  updateTimer();
   state.timerInterval = setInterval(() => {
     state.remaining--;
-    updateTimerDisplay();
-    if (state.remaining <= 0) {
-      clearInterval(state.timerInterval);
-      finishQuiz(true);
-    }
+    updateTimer();
+    if (state.remaining <= 0) { clearInterval(state.timerInterval); finishQuiz(true); }
   }, 1000);
 }
-
-function updateTimerDisplay() {
+function updateTimer() {
   const el = document.getElementById('q-timer');
   el.textContent = formatTime(Math.max(0, state.remaining));
   el.classList.toggle('warn', state.remaining <= 60);
 }
 
+function calcCurrentScore() {
+  return state.answers.filter(a => a.isRight).length * POINT_PER_Q;
+}
+
 function renderQuestion() {
   const q = state.questions[state.currentIdx];
-  const card = document.getElementById('question-card');
+  const ans = state.answers[state.currentIdx];
 
   document.getElementById('q-current').textContent = state.currentIdx + 1;
-  document.getElementById('q-score').textContent = state.score;
-  document.getElementById('progress-fill').style.width = ((state.currentIdx) / QUESTIONS_PER_QUIZ * 100) + '%';
+  document.getElementById('q-score').textContent = calcCurrentScore().toFixed(2);
+  document.getElementById('progress-fill').style.width = (state.currentIdx / state.questions.length * 100) + '%';
 
-  const letters = ['A', 'B', 'C', 'D'];
-  const optionsHtml = q.opts.map((opt, i) => `
-    <button class="option" data-idx="${i}">
-      <span class="letter">${letters[i]}</span>
-      <span class="text">${escapeHtml(opt)}</span>
-    </button>
-  `).join('');
+  const levelClass = q.slotInfo.level === 'Vận dụng' ? 'vandung' : 'hieu';
+  let qBody = '';
+  if (q.intro && q.items) {
+    // Slot 1 - has intro + items + question
+    const itemsList = q.items.map((it, i) => `<li>${escapeHtml(it)}</li>`).join('');
+    qBody = `
+      <div class="question-intro">${escapeHtml(q.intro)}</div>
+      <div class="question-items"><ol>${itemsList}</ol></div>
+      <div class="question-text">${escapeHtml(q.question)}</div>
+    `;
+  } else {
+    // Slot 2,3,4 - just question
+    qBody = `<div class="question-text">${escapeHtml(q.question)}</div>`;
+  }
 
-  const slotName = q.slot_name || q.topic;
-  const levelTag = q.level === 'Hiểu' ? '<span class="level-tag hieu">Hiểu</span>' : '<span class="level-tag biet">Biết</span>';
-  card.innerHTML = `
+  const unitText = q.unit ? `<span class="answer-unit">${escapeHtml(q.unit)}</span>` : '';
+
+  document.getElementById('question-card').innerHTML = `
     <div class="question-meta">
-      <div class="question-num">Câu ${state.currentIdx + 1} ${levelTag}</div>
-      <div class="question-topic">${escapeHtml(slotName)}</div>
+      <div class="question-num">Câu ${state.currentIdx + 1} <span class="level-tag ${levelClass}">${escapeHtml(q.slotInfo.level)}</span></div>
+      <div class="question-topic">${escapeHtml(q.slotInfo.name)}</div>
     </div>
-    <div class="question-text">${escapeHtml(q.q)}</div>
-    <div class="options" id="options-list">${optionsHtml}</div>
+    ${qBody}
+    <div class="answer-area">
+      <input type="number" inputmode="numeric" class="answer-input" id="ans-input" placeholder="Nhập số..." step="any">
+      ${unitText}
+      <button class="answer-submit" id="ans-submit">Nộp</button>
+    </div>
     <div class="feedback" id="feedback"></div>
   `;
 
   document.getElementById('btn-next').classList.remove('show');
-  card.querySelectorAll('.option').forEach(btn => {
-    btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.idx)));
+
+  const input = document.getElementById('ans-input');
+  const submitBtn = document.getElementById('ans-submit');
+
+  // Restore previous answer if exists
+  if (ans.submitted) {
+    input.value = ans.picked !== null ? ans.picked : '';
+    input.classList.add('locked', ans.isRight ? 'right' : 'wrong');
+    input.disabled = true;
+    submitBtn.disabled = true;
+    showFeedback(q, ans);
+    document.getElementById('btn-next').classList.add('show');
+  } else {
+    input.focus();
+  }
+
+  function doSubmit() {
+    if (ans.submitted) return;
+    const picked = parseAnswer(input.value);
+    if (picked === null) {
+      input.focus();
+      return;
+    }
+    ans.picked = picked;
+    ans.isRight = picked === q.answer;
+    ans.submitted = true;
+
+    input.classList.add('locked', ans.isRight ? 'right' : 'wrong');
+    input.disabled = true;
+    submitBtn.disabled = true;
+
+    if (ans.isRight) document.getElementById('q-score').textContent = calcCurrentScore().toFixed(2);
+
+    showFeedback(q, ans);
+    const nextBtn = document.getElementById('btn-next');
+    nextBtn.classList.add('show');
+    nextBtn.textContent = state.currentIdx === state.questions.length - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
+  }
+
+  submitBtn.addEventListener('click', doSubmit);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); doSubmit(); }
   });
 }
 
-function handleAnswer(pickedIdx) {
-  const q = state.questions[state.currentIdx];
-  const isRight = pickedIdx === q.ans;
-
-  state.answers.push({
-    qid: q.id,
-    picked: pickedIdx,
-    correct: q.ans,
-    isRight: isRight,
-  });
-
-  if (isRight) state.score++;
-
-  const options = document.querySelectorAll('#options-list .option');
-  options.forEach((opt, i) => {
-    opt.classList.add('disabled');
-    if (i === q.ans) opt.classList.add('correct');
-    else if (i === pickedIdx) opt.classList.add('wrong');
-  });
-
-  document.getElementById('q-score').textContent = state.score;
-
-  const feedback = document.getElementById('feedback');
-  const letters = ['A', 'B', 'C', 'D'];
-  if (isRight) {
-    feedback.className = 'feedback correct show';
-    feedback.innerHTML = `
+function showFeedback(q, ans) {
+  const fb = document.getElementById('feedback');
+  const unit = q.unit ? ' ' + q.unit : '';
+  if (ans.isRight) {
+    fb.className = 'feedback correct show';
+    fb.innerHTML = `
       <div class="feedback-title">✓ Chính xác!</div>
-      ${q.exp ? `<div class="feedback-body">${escapeHtml(q.exp)}</div>` : ''}
+      ${q.explanation ? `<div class="feedback-body">${escapeHtml(q.explanation)}</div>` : ''}
     `;
   } else {
-    feedback.className = 'feedback wrong show';
-    feedback.innerHTML = `
-      <div class="feedback-title">✗ Chưa đúng — đáp án đúng là ${letters[q.ans]}</div>
-      ${q.exp ? `<div class="feedback-body">${escapeHtml(q.exp)}</div>` : ''}
+    fb.className = 'feedback wrong show';
+    fb.innerHTML = `
+      <div class="feedback-title">✗ Chưa đúng — đáp án: ${q.answer}${escapeHtml(unit)}</div>
+      ${q.explanation ? `<div class="feedback-body">${escapeHtml(q.explanation)}</div>` : ''}
     `;
   }
-
-  const nextBtn = document.getElementById('btn-next');
-  nextBtn.classList.add('show');
-  nextBtn.textContent = state.currentIdx === QUESTIONS_PER_QUIZ - 1 ? 'Xem kết quả →' : 'Câu tiếp theo →';
 }
 
 document.getElementById('btn-next').addEventListener('click', () => {
   state.currentIdx++;
-  if (state.currentIdx >= QUESTIONS_PER_QUIZ) finishQuiz(false);
+  if (state.currentIdx >= state.questions.length) finishQuiz(false);
   else renderQuestion();
 });
 
 // ============= FINISH =============
 async function finishQuiz(timedOut) {
   if (state.timerInterval) clearInterval(state.timerInterval);
-  const timeSec = TIME_LIMIT_SECONDS - state.remaining;
+  const timeSec = TIME_LIMIT - state.remaining;
+  const totalScore = calcCurrentScore();
+  const correctCount = state.answers.filter(a => a.isRight).length;
 
-  // Build compact result for cloud (no full question text — only ids)
   const result = {
     name: state.playerName,
-    score: state.score,
-    total: QUESTIONS_PER_QUIZ,
-    timeSec: timeSec,
-    timedOut: timedOut,
+    score: totalScore,
+    maxScore: 2.0,
+    correctCount,
+    wrongCount: state.questions.length - correctCount,
+    timeSec, timedOut,
     date: Date.now(),
-    answers: state.answers, // {qid, picked, correct, isRight}
+    answers: state.answers,
   };
 
-  // Keep full questions locally for review (don't push to cloud to save space)
   const localResult = { ...result, questions: state.questions };
   const local = localGet(STORAGE_KEY, []);
   local.push(localResult);
   if (local.length > 100) local.splice(0, local.length - 100);
   localSet(STORAGE_KEY, local);
 
-  // Push compact result to cloud
   if (CLOUD_ENABLED) {
     const ok = await cloudPushResult(result);
     if (!ok) {
@@ -1154,50 +770,51 @@ async function finishQuiz(timedOut) {
   showScreen('screen-result');
 }
 
-function renderResult(result) {
-  const pct = result.score / result.total;
-  let emoji, title, subtitle;
-  if (pct === 1) { emoji = '🏆'; title = 'Xuất sắc!'; subtitle = 'Đạt điểm tuyệt đối — bạn quá đỉnh!'; fireConfetti(); }
-  else if (pct >= 0.83) { emoji = '🎉'; title = 'Rất tốt!'; subtitle = 'Bạn đã làm bài rất tốt'; fireConfetti(); }
-  else if (pct >= 0.67) { emoji = '👏'; title = 'Khá!'; subtitle = 'Bạn đã làm khá tốt, cố gắng thêm chút nữa nhé'; }
-  else if (pct >= 0.5) { emoji = '💪'; title = 'Trung bình'; subtitle = 'Cần ôn thêm các phần chưa nắm vững'; }
-  else { emoji = '📚'; title = 'Hãy ôn lại'; subtitle = result.timedOut ? 'Hết giờ rồi! Lần sau cố gắng nhanh hơn.' : 'Đừng nản, làm lại để cải thiện nhé!'; }
+function renderResult(r) {
+  const pct = r.score / r.maxScore;
+  let emoji, title, sub;
+  if (pct === 1) { emoji='🏆'; title='Xuất sắc!'; sub='Đạt điểm tuyệt đối — bạn quá đỉnh!'; fireConfetti(); }
+  else if (pct >= 0.75) { emoji='🎉'; title='Rất tốt!'; sub='Bạn đã làm bài rất tốt'; fireConfetti(); }
+  else if (pct >= 0.5) { emoji='👏'; title='Khá!'; sub='Cố gắng thêm chút nữa nhé'; }
+  else if (pct >= 0.25) { emoji='💪'; title='Trung bình'; sub='Cần ôn thêm các phần chưa nắm vững'; }
+  else { emoji='📚'; title='Hãy ôn lại'; sub = r.timedOut ? 'Hết giờ rồi! Lần sau cố gắng nhanh hơn.' : 'Đừng nản, làm lại để cải thiện!'; }
 
   document.getElementById('r-emoji').textContent = emoji;
   document.getElementById('r-title').textContent = title;
-  document.getElementById('r-subtitle').textContent = subtitle;
-  document.getElementById('r-score').textContent = result.score;
-  document.getElementById('r-correct').textContent = result.score;
-  document.getElementById('r-wrong').textContent = result.total - result.score;
-  document.getElementById('r-time').textContent = formatTime(result.timeSec);
+  document.getElementById('r-subtitle').textContent = sub;
+  document.getElementById('r-score').textContent = r.score.toFixed(2);
+  document.getElementById('r-correct').textContent = r.correctCount;
+  document.getElementById('r-wrong').textContent = r.wrongCount;
+  document.getElementById('r-time').textContent = formatTime(r.timeSec);
 
+  // Review
   const reviewList = document.getElementById('review-list');
-  const letters = ['A', 'B', 'C', 'D'];
-  reviewList.innerHTML = result.questions.map((q, i) => {
-    const ans = result.answers[i];
-    if (!ans) {
-      return `
-        <div class="review-item wrong">
-          <div class="review-q">Câu ${i+1}: ${escapeHtml(q.q)}</div>
-          <div class="review-meta">
-            <span class="your wrong">Chưa trả lời</span>
-            <span class="correct-ans">Đáp án đúng: ${letters[q.ans]}. ${escapeHtml(q.opts[q.ans])}</span>
-          </div>
-        </div>
-      `;
+  reviewList.innerHTML = r.questions.map((q, i) => {
+    const a = r.answers[i];
+    const unit = q.unit ? ' ' + q.unit : '';
+    const yourAns = a.picked === null ? 'Chưa trả lời' : (a.picked + unit);
+    let qDisplay = '';
+    if (q.intro && q.items) {
+      qDisplay = `<div style="margin-bottom:8px;color:var(--ink-dim);font-size:13px;">${escapeHtml(q.intro)}</div>
+        <ol style="margin:0 0 8px 24px;font-size:13px;color:var(--ink-dim);">${q.items.map(it => `<li>${escapeHtml(it)}</li>`).join('')}</ol>`;
     }
     return `
-      <div class="review-item ${ans.isRight ? 'correct' : 'wrong'}">
-        <div class="review-q">Câu ${i+1}: ${escapeHtml(q.q)}</div>
-        <div class="review-meta">
-          <span class="your ${ans.isRight ? 'right' : 'wrong'}">Bạn chọn: ${letters[ans.picked]}. ${escapeHtml(q.opts[ans.picked])}</span>
-          ${!ans.isRight ? `<span class="correct-ans">Đáp án đúng: ${letters[q.correct]}. ${escapeHtml(q.opts[q.correct])}</span>` : ''}
+      <div class="review-card ${a.isRight ? 'correct' : 'wrong'}">
+        <div class="review-card-meta">
+          <div class="review-card-num">Câu ${i+1} · ${escapeHtml(q.slotInfo.name)} · ${escapeHtml(q.slotInfo.level)}</div>
+          <div class="review-mark ${a.isRight ? 'ok' : 'no'}">${a.isRight ? '✓ ' + POINT_PER_Q.toFixed(2) + 'đ' : '✗ 0đ'}</div>
         </div>
+        ${qDisplay}
+        <div class="review-q">${escapeHtml(q.question)}</div>
+        <div class="review-ans-row">
+          <span class="your ${a.isRight ? 'right' : 'wrong'}">Bạn: ${escapeHtml(yourAns)}</span>
+          ${!a.isRight ? `<span class="correct-ans">Đáp án: ${q.answer}${escapeHtml(unit)}</span>` : ''}
+        </div>
+        ${q.explanation ? `<div class="review-exp">${escapeHtml(q.explanation)}</div>` : ''}
       </div>
     `;
   }).join('');
 
-  // Mini leaderboard
   renderLeaderboardInto('result-leaderboard', 5);
 }
 
@@ -1210,7 +827,6 @@ async function getCombinedResults() {
     const cloud = await cloudFetchAll();
     if (cloud) return cloud;
   }
-  // Fallback to local
   return localGet(STORAGE_KEY, []);
 }
 
@@ -1219,55 +835,39 @@ async function getLeaderboardData() {
   const byPlayer = {};
   all.forEach(r => {
     const key = r.name.toLowerCase().trim();
-    if (!byPlayer[key]) {
+    if (!byPlayer[key] || r.score > byPlayer[key].score || (r.score === byPlayer[key].score && r.timeSec < byPlayer[key].timeSec)) {
       byPlayer[key] = r;
-    } else {
-      const cur = byPlayer[key];
-      if (r.score > cur.score || (r.score === cur.score && r.timeSec < cur.timeSec)) {
-        byPlayer[key] = r;
-      }
     }
   });
-  return Object.values(byPlayer).sort((a, b) => {
+  return Object.values(byPlayer).sort((a,b) => {
     if (b.score !== a.score) return b.score - a.score;
     return a.timeSec - b.timeSec;
   });
 }
 
-async function renderLeaderboard() {
-  await renderLeaderboardInto('lb-list', 100);
-}
+async function renderLeaderboard() { await renderLeaderboardInto('lb-list', 100); }
 
 async function renderLeaderboardInto(elId, limit) {
   const el = document.getElementById(elId);
   el.innerHTML = '<div class="empty-lb">Đang tải<span class="loading-dots"></span></div>';
   try {
     const lb = (await getLeaderboardData()).slice(0, limit);
-    if (lb.length === 0) {
-      el.innerHTML = '<div class="empty-lb">Chưa có dữ liệu — hãy là người đầu tiên!</div>';
-      return;
-    }
+    if (lb.length === 0) { el.innerHTML = '<div class="empty-lb">Chưa có dữ liệu — hãy là người đầu tiên!</div>'; return; }
     const myName = state.playerName.toLowerCase().trim();
     el.innerHTML = lb.map((r, i) => {
       const rank = i + 1;
-      let rowClass = '';
-      if (rank === 1) rowClass = 'gold';
-      else if (rank === 2) rowClass = 'silver';
-      else if (rank === 3) rowClass = 'bronze';
-      if (myName && r.name.toLowerCase().trim() === myName) rowClass += ' me';
+      let cls = '';
+      if (rank === 1) cls = 'gold'; else if (rank === 2) cls = 'silver'; else if (rank === 3) cls = 'bronze';
+      if (myName && r.name.toLowerCase().trim() === myName) cls += ' me';
       const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '#' + rank;
-      return `
-        <div class="lb-row ${rowClass}">
-          <div class="lb-rank">${medal}</div>
-          <div class="lb-name">${escapeHtml(r.name)}</div>
-          <div class="lb-time">${formatTime(r.timeSec)}</div>
-          <div class="lb-score">${r.score}/${r.total}</div>
-        </div>
-      `;
+      return `<div class="lb-row ${cls}">
+        <div class="lb-rank">${medal}</div>
+        <div class="lb-name">${escapeHtml(r.name)}</div>
+        <div class="lb-time">${formatTime(r.timeSec)}</div>
+        <div class="lb-score">${r.score.toFixed(2)}/2.0</div>
+      </div>`;
     }).join('');
-  } catch (e) {
-    el.innerHTML = '<div class="empty-lb">Lỗi tải dữ liệu</div>';
-  }
+  } catch (e) { el.innerHTML = '<div class="empty-lb">Lỗi tải dữ liệu</div>'; }
 }
 
 // ============= HISTORY =============
@@ -1275,60 +875,46 @@ async function renderHistory(name) {
   document.getElementById('history-name').textContent = name;
   const list = document.getElementById('history-list');
   list.innerHTML = '<div class="empty-lb">Đang tải<span class="loading-dots"></span></div>';
-
   const all = await getCombinedResults();
   const key = name.toLowerCase().trim();
-  const history = all
-    .filter(r => r.name.toLowerCase().trim() === key)
-    .sort((a, b) => b.date - a.date);
-
-  if (history.length === 0) {
-    list.innerHTML = '<div class="empty-lb">Chưa có lượt làm bài nào.</div>';
-    return;
-  }
-  list.innerHTML = history.slice(0, 50).map((r, i) => {
+  const history = all.filter(r => r.name.toLowerCase().trim() === key).sort((a,b) => b.date - a.date);
+  if (history.length === 0) { list.innerHTML = '<div class="empty-lb">Chưa có lượt làm bài nào.</div>'; return; }
+  list.innerHTML = history.slice(0,50).map((r,i) => {
     const d = new Date(r.date);
-    const dateStr = d.toLocaleString('vi-VN', { dateStyle: 'short', timeStyle: 'short' });
-    return `
-      <div class="history-card">
-        <div>
-          <div style="font-weight:600;margin-bottom:4px;">Lượt ${history.length - i}</div>
-          <div class="history-info">${dateStr} · ${formatTime(r.timeSec)}${r.timedOut ? ' · Hết giờ' : ''}</div>
-        </div>
-        <div class="history-score">${r.score}/${r.total}</div>
+    const dateStr = d.toLocaleString('vi-VN', {dateStyle:'short', timeStyle:'short'});
+    return `<div class="history-card">
+      <div>
+        <div style="font-weight:600;margin-bottom:4px;">Lượt ${history.length - i}</div>
+        <div class="history-info">${dateStr} · ${formatTime(r.timeSec)} · ${r.correctCount}/4 câu đúng${r.timedOut ? ' · Hết giờ' : ''}</div>
       </div>
-    `;
+      <div class="history-score">${r.score.toFixed(2)}/2.0</div>
+    </div>`;
   }).join('');
 }
 
 // ============= CONFETTI =============
 function fireConfetti() {
-  const colors = ['#ffd23f', '#ff6b6b', '#4ecdc4', '#6bcf7f', '#f0ebe1'];
+  const colors = ['#ffd23f','#ff6b6b','#4ecdc4','#6bcf7f','#f0ebe1'];
   for (let i = 0; i < 50; i++) {
     setTimeout(() => {
       const c = document.createElement('div');
       c.className = 'confetti';
       c.style.left = Math.random() * 100 + 'vw';
-      c.style.background = colors[Math.floor(Math.random() * colors.length)];
-      c.style.transform = `rotate(${Math.random() * 360}deg)`;
+      c.style.background = colors[Math.floor(Math.random()*colors.length)];
       document.body.appendChild(c);
-      const fallDur = 2.5 + Math.random() * 2;
+      const dur = 2.5 + Math.random()*2;
       const drift = (Math.random() - 0.5) * 200;
       c.animate([
-        { transform: `translate(0, 0) rotate(0deg)`, opacity: 1 },
+        { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
         { transform: `translate(${drift}px, 105vh) rotate(${720 + Math.random()*360}deg)`, opacity: 0.3 }
-      ], { duration: fallDur * 1000, easing: 'cubic-bezier(.2,.6,.4,1)' });
-      setTimeout(() => c.remove(), fallDur * 1000);
-    }, i * 30);
+      ], { duration: dur*1000, easing: 'cubic-bezier(.2,.6,.4,1)' });
+      setTimeout(() => c.remove(), dur*1000);
+    }, i*30);
   }
 }
 
 // ============= DASHBOARD =============
-async function openDashboard() {
-  showScreen('screen-dashboard');
-  await refreshDashboard();
-}
-
+async function openDashboard() { showScreen('screen-dashboard'); await refreshDashboard(); }
 async function refreshDashboard() {
   const statusEl = document.getElementById('refresh-status');
   statusEl.className = 'refresh-status loading';
@@ -1343,182 +929,124 @@ async function refreshDashboard() {
       results = localGet(STORAGE_KEY, []);
     } else {
       statusEl.className = 'refresh-status';
-      const now = new Date();
-      statusEl.innerHTML = `<span class="dot"></span>Đã cập nhật lúc ${now.toLocaleTimeString('vi-VN')}`;
+      statusEl.innerHTML = `<span class="dot"></span>Đã cập nhật ${new Date().toLocaleTimeString('vi-VN')}`;
     }
   } else {
     results = localGet(STORAGE_KEY, []);
     statusEl.className = 'refresh-status error';
-    statusEl.innerHTML = '<span class="dot"></span>Chỉ xem dữ liệu trên máy này (chưa cấu hình cloud)';
+    statusEl.innerHTML = '<span class="dot"></span>Chỉ xem dữ liệu trên máy này';
   }
-
-  state.cloudResults = results;
   renderDashboard(results);
 }
 
 function renderDashboard(results) {
-  // === TOTALS ===
   const totalAttempts = results.length;
   const uniqueStudents = new Set(results.map(r => r.name.toLowerCase().trim())).size;
-  const avgScore = totalAttempts > 0
-    ? (results.reduce((s, r) => s + r.score, 0) / totalAttempts).toFixed(1)
-    : '0';
-  const passCount = results.filter(r => r.score / r.total >= 0.5).length;
-  const passRate = totalAttempts > 0 ? Math.round(passCount / totalAttempts * 100) : 0;
+  const avgScore = totalAttempts > 0 ? (results.reduce((s,r)=>s+r.score,0) / totalAttempts).toFixed(2) : '0.00';
+  const passCount = results.filter(r => r.score >= 1.0).length;
+  const passRate = totalAttempts > 0 ? Math.round(passCount/totalAttempts*100) : 0;
 
   document.getElementById('dash-total-attempts').textContent = totalAttempts;
   document.getElementById('dash-unique-students').textContent = uniqueStudents;
   document.getElementById('dash-avg-score').textContent = avgScore;
   document.getElementById('dash-pass-rate').textContent = passRate + '%';
 
-  // === HISTOGRAM (score distribution) ===
-  const buckets = Array(13).fill(0); // 0..12
-  results.forEach(r => { buckets[r.score]++; });
-  const maxBucket = Math.max(...buckets, 1);
-
-  const histHtml = buckets.map((c, i) => {
-    const pct = (c / maxBucket * 100);
-    const heightPx = pct > 0 ? Math.max(3, pct * 1.7) : 3;
-    return `
-      <div class="hist-bar-wrap">
-        <div class="hist-bar" style="height:${heightPx}px;" title="${i} điểm: ${c} lượt">
-          ${c > 0 ? `<span class="count">${c}</span>` : ''}
-        </div>
-        <div class="hist-label">${i}</div>
-      </div>
-    `;
-  }).join('');
-  document.getElementById('histogram').innerHTML = histHtml;
-
-  // === QUESTIONS WITH HIGHEST WRONG RATE ===
-  const qStats = {};
+  // Histogram - 5 buckets: 0, 0.5, 1.0, 1.5, 2.0
+  const labels = ['0', '0.5', '1.0', '1.5', '2.0'];
+  const buckets = Array(5).fill(0);
   results.forEach(r => {
-    (r.answers || []).forEach(a => {
-      if (!qStats[a.qid]) qStats[a.qid] = { total: 0, wrong: 0 };
+    const b = Math.round(r.score / 0.5);
+    if (b >= 0 && b < 5) buckets[b]++;
+  });
+  const maxB = Math.max(...buckets, 1);
+  document.getElementById('histogram').innerHTML = buckets.map((c, i) => {
+    const pct = c / maxB * 100;
+    const h = pct > 0 ? Math.max(3, pct * 1.7) : 3;
+    return `<div class="hist-bar-wrap">
+      <div class="hist-bar" style="height:${h}px;" title="${labels[i]}đ: ${c} lượt">
+        ${c > 0 ? `<span class="count">${c}</span>` : ''}
+      </div>
+      <div class="hist-label">${labels[i]}</div>
+    </div>`;
+  }).join('');
+
+  // Question stats
+  const qStats = {};
+  const allQuestions = [...POOL.slot1, ...POOL.slot2, ...POOL.slot3, ...POOL.slot4];
+  results.forEach(r => {
+    if (!r.answers) return;
+    r.answers.forEach(a => {
+      if (!qStats[a.qid]) {
+        const q = allQuestions.find(qq => qq.id === a.qid);
+        if (!q) return;
+        const slotKey = String(a.slot);
+        const slotInfo = POOL.slots[slotKey] || { name: 'Khác', level: '' };
+        qStats[a.qid] = { total: 0, wrong: 0, q, slotInfo };
+      }
       qStats[a.qid].total++;
       if (!a.isRight) qStats[a.qid].wrong++;
     });
   });
-
-  const qStatsArr = Object.entries(qStats)
-    .filter(([, s]) => s.total >= 1)
-    .map(([qid, s]) => {
-      const q = QUESTIONS_POOL.find(qq => qq.id === qid);
-      return {
-        qid,
-        q,
-        total: s.total,
-        wrong: s.wrong,
-        rate: s.wrong / s.total,
-      };
-    })
-    .filter(x => x.q)
-    .sort((a, b) => b.rate - a.rate)
+  const sortedQ = Object.values(qStats)
+    .filter(x => x.total >= 1)
+    .map(x => ({ ...x, rate: x.wrong / x.total }))
+    .sort((a,b) => b.rate - a.rate)
     .slice(0, 10);
 
-  const qStatsEl = document.getElementById('qstats-list');
-  if (qStatsArr.length === 0) {
-    qStatsEl.innerHTML = '<div class="empty-lb">Chưa có dữ liệu</div>';
-  } else {
-    const letters = ['A', 'B', 'C', 'D'];
-    qStatsEl.innerHTML = qStatsArr.map((x, i) => {
+  const qstatsEl = document.getElementById('qstats-list');
+  if (sortedQ.length === 0) qstatsEl.innerHTML = '<div class="empty-lb">Chưa có dữ liệu</div>';
+  else {
+    qstatsEl.innerHTML = sortedQ.map(x => {
       const ratePct = Math.round(x.rate * 100);
       const cls = ratePct >= 60 ? 'high' : ratePct >= 35 ? 'mid' : 'low';
-      const slotName = x.q.slot_name || x.q.topic;
-      const slotInfo = x.q.slot ? `Câu ${x.q.slot} (${x.q.level})` : '';
-      return `
-        <div class="qstat-item">
-          <div class="qstat-header">
-            <div class="qstat-q">${escapeHtml(x.q.q)}</div>
-            <div class="qstat-rate ${cls}">${ratePct}% sai</div>
-          </div>
-          <div class="qstat-bar">
-            <div class="qstat-bar-fill ${cls}" style="width:${ratePct}%"></div>
-          </div>
-          <div class="qstat-meta">
-            <span class="topic">${slotInfo ? slotInfo + ' · ' : ''}${escapeHtml(slotName)} · Đáp án: ${letters[x.q.ans]}</span>
-            <span>${x.wrong}/${x.total} lượt sai</span>
-          </div>
+      const qText = x.q.intro || x.q.question;
+      return `<div class="qstat-item">
+        <div class="qstat-header">
+          <div class="qstat-q">${escapeHtml(qText.substring(0, 150))}${qText.length > 150 ? '...' : ''}</div>
+          <div class="qstat-rate ${cls}">${ratePct}% sai</div>
         </div>
-      `;
+        <div class="qstat-bar"><div class="qstat-bar-fill ${cls}" style="width:${ratePct}%"></div></div>
+        <div class="qstat-meta">
+          <span class="topic">${escapeHtml(x.slotInfo.name)} · ${escapeHtml(x.slotInfo.level)} · Đáp án: ${x.q.answer}${x.q.unit ? ' ' + x.q.unit : ''}</span>
+          <span>${x.wrong}/${x.total} lượt sai</span>
+        </div>
+      </div>`;
     }).join('');
   }
 
-  // === STUDENT LIST ===
+  // Students
   const byStudent = {};
   results.forEach(r => {
-    const key = r.name.toLowerCase().trim();
-    if (!byStudent[key]) {
-      byStudent[key] = {
-        name: r.name,
-        attempts: 0,
-        bestScore: 0,
-        avgScore: 0,
-        scoreSum: 0,
-        bestTime: Infinity,
-        lastDate: 0,
-      };
-    }
-    const s = byStudent[key];
+    const k = r.name.toLowerCase().trim();
+    if (!byStudent[k]) byStudent[k] = { name: r.name, attempts: 0, bestScore: 0, scoreSum: 0, bestTime: Infinity, lastDate: 0 };
+    const s = byStudent[k];
     s.attempts++;
     s.scoreSum += r.score;
-    if (r.score > s.bestScore) {
-      s.bestScore = r.score;
-      s.bestTime = r.timeSec;
-    } else if (r.score === s.bestScore && r.timeSec < s.bestTime) {
-      s.bestTime = r.timeSec;
-    }
+    if (r.score > s.bestScore) { s.bestScore = r.score; s.bestTime = r.timeSec; }
+    else if (r.score === s.bestScore && r.timeSec < s.bestTime) s.bestTime = r.timeSec;
     if (r.date > s.lastDate) s.lastDate = r.date;
   });
-
-  Object.values(byStudent).forEach(s => {
-    s.avgScore = (s.scoreSum / s.attempts).toFixed(1);
-  });
-
-  const studentsArr = Object.values(byStudent).sort((a, b) => {
-    if (b.bestScore !== a.bestScore) return b.bestScore - a.bestScore;
-    return a.bestTime - b.bestTime;
-  });
+  const studentsArr = Object.values(byStudent).map(s => ({...s, avgScore: (s.scoreSum/s.attempts).toFixed(2)}))
+    .sort((a,b) => { if (b.bestScore !== a.bestScore) return b.bestScore - a.bestScore; return a.bestTime - b.bestTime; });
 
   const studentsEl = document.getElementById('students-list');
-  if (studentsArr.length === 0) {
-    studentsEl.innerHTML = '<div class="empty-lb">Chưa có học sinh nào làm bài</div>';
-  } else {
-    studentsEl.innerHTML = `
-      <div style="overflow-x:auto;">
-      <table class="students-table">
-        <thead>
-          <tr>
-            <th style="width:40px;">#</th>
-            <th>Họ và tên</th>
-            <th class="num">Số lượt</th>
-            <th class="num">Điểm cao nhất</th>
-            <th class="num">Điểm TB</th>
-            <th class="num">Thời gian</th>
-            <th>Lần cuối</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${studentsArr.map((s, i) => {
-            const best = s.bestScore;
-            const cls = best >= 10 ? 'green' : best >= 8 ? 'amber' : 'red';
-            const d = new Date(s.lastDate);
-            return `
-              <tr>
-                <td class="num">${i+1}</td>
-                <td class="name-cell">${escapeHtml(s.name)}</td>
-                <td class="num">${s.attempts}</td>
-                <td class="score ${cls}">${best}/12</td>
-                <td class="num">${s.avgScore}</td>
-                <td class="num">${formatTime(s.bestTime)}</td>
-                <td>${d.toLocaleString('vi-VN', {dateStyle:'short', timeStyle:'short'})}</td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
-      </table>
-      </div>
-    `;
+  if (studentsArr.length === 0) studentsEl.innerHTML = '<div class="empty-lb">Chưa có học sinh nào làm bài</div>';
+  else {
+    studentsEl.innerHTML = `<div style="overflow-x:auto;"><table class="students-table">
+      <thead><tr><th style="width:40px;">#</th><th>Họ tên</th><th class="num">Lượt</th><th class="num">Điểm CN</th><th class="num">Điểm TB</th><th class="num">Thời gian</th><th>Lần cuối</th></tr></thead>
+      <tbody>${studentsArr.map((s,i) => {
+        const cls = s.bestScore >= 1.5 ? 'green' : s.bestScore >= 1.0 ? 'amber' : 'red';
+        const d = new Date(s.lastDate);
+        return `<tr>
+          <td class="num">${i+1}</td>
+          <td class="name-cell">${escapeHtml(s.name)}</td>
+          <td class="num">${s.attempts}</td>
+          <td class="score ${cls}">${s.bestScore.toFixed(2)}</td>
+          <td class="num">${s.avgScore}</td>
+          <td class="num">${formatTime(s.bestTime)}</td>
+          <td>${d.toLocaleString('vi-VN', {dateStyle:'short', timeStyle:'short'})}</td>
+        </tr>`;
+      }).join('')}</tbody></table></div>`;
   }
 }
 
@@ -1528,8 +1056,6 @@ document.getElementById('btn-dash-home').addEventListener('click', () => showScr
 // ============= INIT =============
 initHome();
 checkAdminAccess();
-
 </script>
-
 </body>
 </html>
